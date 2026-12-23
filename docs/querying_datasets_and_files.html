@@ -98,21 +98,21 @@
 </tbody>
 </table>
 <p>In Python:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Users can set how many records they want to retrieve with the &quot;limit&quot; parameter</span>
-<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Users can set how many records they want to retrieve with the "limit" parameter</span>
+<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 
 <span class="c1"># Users can order query results using the ordering argument</span>
 
 <span class="c1"># Order the query results by clinical_significance ascending</span>
-<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">ordering</span><span class="o">=</span><span class="s1">&#39;clinical_significance&#39;</span><span class="p">)</span>
+<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">ordering</span><span class="o">=</span><span class="s1">'clinical_significance'</span><span class="p">)</span>
 
 <span class="c1"># Order the query results by clinical_significance descending</span>
-<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">ordering</span><span class="o">=</span><span class="s1">&#39;-clinical_significance&#39;</span><span class="p">)</span>
+<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">ordering</span><span class="o">=</span><span class="s1">'-clinical_significance'</span><span class="p">)</span>
 
 <span class="c1"># Query results can be ordered by multiple columns</span>
 
 <span class="c1"># Order the query results by clinical_significance descending and gene_symbol ascending</span>
-<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">ordering</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;-clinical_significance&#39;</span><span class="p">,</span> <span class="s1">&#39;gene&#39;</span><span class="p">])</span>
+<span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">ordering</span><span class="o">=</span><span class="p">[</span><span class="s1">'-clinical_significance'</span><span class="p">,</span> <span class="s1">'gene'</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
@@ -123,30 +123,30 @@
 <section id="the-saved-queries-api">
 <h3>The Saved Queries API<a class="headerlink" href="#the-saved-queries-api" title="Link to this heading">¶</a></h3>
 <p>To retrieve Saved Queries that apply to a dataset, or all those available:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset_queries</span> <span class="o">=</span> <span class="n">SavedQuery</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">&quot;&lt;DATASET_ID&gt;&quot;</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset_queries</span> <span class="o">=</span> <span class="n">SavedQuery</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">"&lt;DATASET_ID&gt;"</span><span class="p">)</span>
 
 <span class="n">all_saved_queries</span> <span class="o">=</span> <span class="n">SavedQuery</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>To use a saved query, users can retrieve the SavedQuery object and then apply the parameters.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">saved_query</span> <span class="o">=</span> <span class="n">SavedQuery</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s2">&quot;SAVED_QUERY_ID&quot;</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">saved_query</span> <span class="o">=</span> <span class="n">SavedQuery</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s2">"SAVED_QUERY_ID"</span><span class="p">)</span>
 
 <span class="c1"># Option 1: from the SavedQuery instance (Python only)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">saved_query</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">&quot;&lt;DATASET_ID&gt;&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">saved_query</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"&lt;DATASET_ID&gt;"</span><span class="p">)</span>
 
 <span class="c1"># Option 2: from the Dataset.query() function</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s2">&quot;&lt;DATASET_ID&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="o">**</span><span class="n">saved_query</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s2">"&lt;DATASET_ID"</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="o">**</span><span class="n">saved_query</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>To create a SavedQuery, users can define the query parameters and provide a valid dataset, as well as give it a name and description.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;entities&quot;</span><span class="p">:</span> <span class="p">[[</span><span class="s2">&quot;gene&quot;</span><span class="p">,</span> <span class="s2">&quot;MTOR&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;gene&quot;</span><span class="p">,</span> <span class="s2">&quot;BRCA2&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;gene&quot;</span><span class="p">,</span> <span class="s2">&quot;CFTR&quot;</span><span class="p">]]</span>
+    <span class="s2">"entities"</span><span class="p">:</span> <span class="p">[[</span><span class="s2">"gene"</span><span class="p">,</span> <span class="s2">"MTOR"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"gene"</span><span class="p">,</span> <span class="s2">"BRCA2"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"gene"</span><span class="p">,</span> <span class="s2">"CFTR"</span><span class="p">]]</span>
 <span class="p">}</span>
 
 <span class="n">saved_query</span> <span class="o">=</span> <span class="n">SavedQuery</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Interesting Genes&quot;</span><span class="p">,</span>
-    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Interesting genes as defined in Pubmed article 512312&quot;</span>
-    <span class="n">dataset</span><span class="o">=</span><span class="s2">&quot;&lt;DATASET_ID&gt;&quot;</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Interesting Genes"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Interesting genes as defined in Pubmed article 512312"</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="s2">"&lt;DATASET_ID&gt;"</span><span class="p">,</span>
     <span class="n">params</span><span class="o">=</span><span class="n">params</span>
 <span class="p">)</span>
 </pre></div>
@@ -162,17 +162,17 @@
 <h2>Querying Files<a class="headerlink" href="#querying-files" title="Link to this heading">¶</a></h2>
 <p>File objects can be queried and filtered on one or more fields. The query results are returned in pages. It is important to note that text files such as CSV, TXT, TSV, or BED must be uploaded with headers; otherwise, the query will return incorrect results because the query logic considers the first row from the file as the header.</p>
 <p>A basic query returns a page of results from the specified file object:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz&#39;</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz'</span><span class="p">)</span>
 <span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Users can retrieve a specified number of records from the file by setting the limit query parameter:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz&#39;</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz'</span><span class="p">)</span>
 <span class="n">q</span> <span class="o">=</span> <span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>All fields from the file can be retrieved by calling the fields method:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fields</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">()</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">fields</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Users can also use the <code class="docutils literal notranslate"><span class="pre">download_url()</span></code> method to load files into readers such as pandas:</p>
@@ -180,8 +180,8 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span>
 
 <span class="c1"># Get file using ID or full path</span>
-<span class="n">f</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s2">&quot;ID&quot;</span><span class="p">)</span>
-<span class="n">f</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s2">&quot;vault/path/to/file.csv&quot;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s2">"ID"</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s2">"vault/path/to/file.csv"</span><span class="p">)</span>
 
 <span class="c1"># Get file download URL and load into reader</span>
 <span class="n">url</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">download_url</span><span class="p">()</span>
@@ -240,8 +240,8 @@
 </tbody>
 </table>
 <p>Example:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz&#39;</span><span class="p">)</span>
-<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">output_format</span><span class="o">=</span><span class="s1">&#39;json&#39;</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz'</span><span class="p">)</span>
+<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">output_format</span><span class="o">=</span><span class="s1">'json'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -528,7 +528,7 @@ For correct work of the API, you need to change <code class="docutils literal no
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

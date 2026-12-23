@@ -52,10 +52,10 @@
 <span class="c1"># Create the app (only once per application)</span>
 <span class="c1"># using the standard Dash app OAuth2 redirect URL:</span>
 <span class="n">my_app</span> <span class="o">=</span> <span class="n">Application</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;My Dash App&#39;</span><span class="p">,</span>
-    <span class="n">redirect_uris</span><span class="o">=</span><span class="s1">&#39;http://127.0.0.1:8050/_oauth-redirect&#39;</span><span class="p">)</span>
+    <span class="n">name</span><span class="o">=</span><span class="s1">'My Dash App'</span><span class="p">,</span>
+    <span class="n">redirect_uris</span><span class="o">=</span><span class="s1">'http://127.0.0.1:8050/_oauth-redirect'</span><span class="p">)</span>
 
-<span class="c1"># Print the app&#39;s client ID</span>
+<span class="c1"># Print the app's client ID</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">my_app</span><span class="o">.</span><span class="n">client_id</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -66,21 +66,21 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Application</span><span class="p">,</span> <span class="n">User</span>
 
 <span class="c1"># Retrieve app (the first that matches the name, owned by the current user)</span>
-<span class="n">my_app</span> <span class="o">=</span> <span class="n">Application</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;My Dash App&#39;</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">User</span><span class="o">.</span><span class="n">retrieve</span><span class="p">()</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+<span class="n">my_app</span> <span class="o">=</span> <span class="n">Application</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'My Dash App'</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">User</span><span class="o">.</span><span class="n">retrieve</span><span class="p">()</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
 
-<span class="c1"># Add the &#39;write&#39; scope</span>
-<span class="n">my_app</span><span class="o">.</span><span class="n">scopes</span> <span class="o">=</span> <span class="s1">&#39;read write&#39;</span>
+<span class="c1"># Add the 'write' scope</span>
+<span class="n">my_app</span><span class="o">.</span><span class="n">scopes</span> <span class="o">=</span> <span class="s1">'read write'</span>
 
 <span class="c1"># Add the production redirect URI, but keep the development one</span>
-<span class="n">my_app</span><span class="o">.</span><span class="n">redirect_uris</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="n">my_app</span><span class="o">.</span><span class="n">redirect_uris</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">http://127.0.0.1:8050/_oauth-redirect</span>
 <span class="s2">https://my-app.my-dash-apps.net/_oauth-redirect</span>
-<span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">"""</span>
 
 <span class="c1">#EDP supports wildcard URIs. If a hosted app has a dynamic value in the URL, such as:</span>
-<span class="s2">&quot;https://my-app.my-dash-apps.net/notebookSession/123456/_oauth-redirect&quot;</span>
+<span class="s2">"https://my-app.my-dash-apps.net/notebookSession/123456/_oauth-redirect"</span>
 <span class="c1">#here `123456` is a session ID that changes for each session, then the redirect URI can be provided as:</span>
-<span class="s2">&quot;https://my-app.my-dash-apps.net/notebookSession/*/_oauth-redirect&quot;</span>
+<span class="s2">"https://my-app.my-dash-apps.net/notebookSession/*/_oauth-redirect"</span>
 
 <span class="n">my_app</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
@@ -92,7 +92,7 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Application</span><span class="p">,</span> <span class="n">User</span>
 
 <span class="c1"># Retrieve app (the first that matches the name, owned by the current user)</span>
-<span class="n">my_app</span> <span class="o">=</span> <span class="n">Application</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;My Dash App&#39;</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">User</span><span class="o">.</span><span class="n">retrieve</span><span class="p">()</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
+<span class="n">my_app</span> <span class="o">=</span> <span class="n">Application</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'My Dash App'</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">User</span><span class="o">.</span><span class="n">retrieve</span><span class="p">()</span><span class="o">.</span><span class="n">id</span><span class="p">)</span><span class="o">.</span><span class="n">next</span><span class="p">()</span>
 
 <span class="c1"># Delete the app</span>
 <span class="n">my_app</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
@@ -122,34 +122,34 @@
 <span class="c1"># Before: app created with the basic Dash class</span>
 <span class="c1"># app = dash.Dash()</span>
 
-<span class="c1"># After: app created with EDP&#39;s Dash class</span>
+<span class="c1"># After: app created with EDP's Dash class</span>
 <span class="c1"># Input Client ID</span>
 <span class="n">app</span> <span class="o">=</span> <span class="n">QuartzBioDash</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="vm">__name__</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s1">&#39;My Dash App&#39;</span><span class="p">,</span>
-    <span class="n">app_url</span><span class="o">=</span><span class="s1">&#39;http://127.0.0.1:8050&#39;</span><span class="p">,</span>
-    <span class="n">client_id</span><span class="o">=</span><span class="s1">&#39;CLIENT ID HERE&#39;</span><span class="p">)</span>
+    <span class="n">title</span><span class="o">=</span><span class="s1">'My Dash App'</span><span class="p">,</span>
+    <span class="n">app_url</span><span class="o">=</span><span class="s1">'http://127.0.0.1:8050'</span><span class="p">,</span>
+    <span class="n">client_id</span><span class="o">=</span><span class="s1">'CLIENT ID HERE'</span><span class="p">)</span>
 
 <span class="c1"># An example Dash layout:</span>
 <span class="n">app</span><span class="o">.</span><span class="n">layout</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">([</span>
-    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s1">&#39;Welcome to your Dash app!&#39;</span><span class="p">),</span>
-    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">&#39;quartzbio-auth&#39;</span><span class="p">)</span>
+    <span class="n">html</span><span class="o">.</span><span class="n">H1</span><span class="p">(</span><span class="s1">'Welcome to your Dash app!'</span><span class="p">),</span>
+    <span class="n">html</span><span class="o">.</span><span class="n">Div</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s1">'quartzbio-auth'</span><span class="p">)</span>
 <span class="p">])</span>
 
 
 <span class="nd">@app</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span>
-    <span class="n">dash</span><span class="o">.</span><span class="n">dependencies</span><span class="o">.</span><span class="n">Output</span><span class="p">(</span><span class="s1">&#39;quartzbio-auth&#39;</span><span class="p">,</span> <span class="s1">&#39;children&#39;</span><span class="p">),</span>
-    <span class="p">[</span><span class="n">dash</span><span class="o">.</span><span class="n">dependencies</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">&#39;quartzbio-auth&#39;</span><span class="p">,</span> <span class="s1">&#39;value&#39;</span><span class="p">)])</span>
+    <span class="n">dash</span><span class="o">.</span><span class="n">dependencies</span><span class="o">.</span><span class="n">Output</span><span class="p">(</span><span class="s1">'quartzbio-auth'</span><span class="p">,</span> <span class="s1">'children'</span><span class="p">),</span>
+    <span class="p">[</span><span class="n">dash</span><span class="o">.</span><span class="n">dependencies</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="s1">'quartzbio-auth'</span><span class="p">,</span> <span class="s1">'value'</span><span class="p">)])</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">quartzbio_auth</span><span class="p">(</span><span class="n">pathname</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Show current user on first page load.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Show current user on first page load."""</span>
     <span class="n">user</span> <span class="o">=</span> <span class="n">flask</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">User</span><span class="o">.</span><span class="n">retrieve</span><span class="p">()</span>
     <span class="k">return</span> <span class="p">[</span>
-        <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="s1">&#39;Logged-in as: </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">full_name</span><span class="p">)),</span>
-        <span class="n">html</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="s1">&#39;Log out&#39;</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;/_dash-logout&#39;</span><span class="p">)</span>
+        <span class="n">html</span><span class="o">.</span><span class="n">P</span><span class="p">(</span><span class="s1">'Logged-in as: </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">full_name</span><span class="p">)),</span>
+        <span class="n">html</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="s1">'Log out'</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s1">'/_dash-logout'</span><span class="p">)</span>
     <span class="p">]</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">app</span><span class="o">.</span><span class="n">run_server</span><span class="p">(</span><span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -182,14 +182,14 @@
 <span class="c1"># Set EDP OAuth2 client ID</span>
 <span class="n">heroku</span> <span class="n">config</span><span class="p">:</span><span class="nb">set</span> <span class="n">CLIENT_ID</span><span class="o">=&lt;</span><span class="n">client</span> <span class="nb">id</span><span class="o">&gt;</span>
 
-<span class="c1"># Set app&#39;s public URL</span>
+<span class="c1"># Set app's public URL</span>
 <span class="n">heroku</span> <span class="n">config</span><span class="p">:</span><span class="nb">set</span> <span class="n">APP_URL</span><span class="o">=</span><span class="n">https</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">app</span> <span class="n">name</span><span class="o">&gt;.</span><span class="n">herokuapp</span><span class="o">.</span><span class="n">com</span>
 
 <span class="n">git</span> <span class="n">push</span> <span class="n">heroku</span> <span class="n">master</span>
 </pre></div>
 </div>
 <p>Users can run the following one-liner from their command lines to generate a secret key:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">&quot;import binascii, os; print(binascii.hexlify(os.urandom(24)))&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">"import binascii, os; print(binascii.hexlify(os.urandom(24)))"</span>
 </pre></div>
 </div>
 </section>
@@ -236,7 +236,7 @@
 
 <span class="nd">@st</span><span class="o">.</span><span class="n">cache</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_personal_vault_items</span><span class="p">(</span><span class="n">vault</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get items from the personal vault (cached using the Streamlit cache mechanism)&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Get items from the personal vault (cached using the Streamlit cache mechanism)"""</span>
 
     <span class="n">files</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">files</span><span class="p">()</span>
     <span class="n">folders</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">folders</span><span class="p">()</span>
@@ -246,51 +246,51 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">streamlit_demo_app</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Streamlit demo app</span>
+<span class="w">    </span><span class="sd">"""Streamlit demo app</span>
 
 <span class="sd">    It fetches the EDP client (initialised with an OAuth2 token) from the</span>
 <span class="sd">    Streamlit session state and makes API calls through that client.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Getting the EDP client from the Streamlit session state</span>
     <span class="n">quartzbio_client</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">session_state</span><span class="o">.</span><span class="n">quartzbio_client</span>
 
-    <span class="n">st</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;EDP App&quot;</span><span class="p">)</span>
+    <span class="n">st</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"EDP App"</span><span class="p">)</span>
 
     <span class="c1"># EDP user</span>
     <span class="n">user</span> <span class="o">=</span> <span class="n">quartzbio_client</span><span class="o">.</span><span class="n">User</span><span class="o">.</span><span class="n">retrieve</span><span class="p">()</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">header</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">&#39;s personal vault overview:&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">user</span><span class="p">[</span><span class="s2">&quot;first_name&quot;</span><span class="p">]))</span>
+    <span class="n">st</span><span class="o">.</span><span class="n">header</span><span class="p">(</span><span class="s2">"</span><span class="si">{}</span><span class="s2">'s personal vault overview:"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">user</span><span class="p">[</span><span class="s2">"first_name"</span><span class="p">]))</span>
 
     <span class="c1"># Personal vault</span>
     <span class="n">vault</span> <span class="o">=</span> <span class="n">quartzbio_client</span><span class="o">.</span><span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vault</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">])</span>
+    <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">vault</span><span class="p">[</span><span class="s2">"description"</span><span class="p">])</span>
 
     <span class="n">files</span><span class="p">,</span> <span class="n">folders</span><span class="p">,</span> <span class="n">datasets</span> <span class="o">=</span> <span class="n">get_personal_vault_items</span><span class="p">(</span><span class="n">vault</span><span class="p">)</span>
 
     <span class="c1"># Visualizing the stats from the personal vault</span>
     <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;Number of files&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">files</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]],</span>
-        <span class="s2">&quot;Number of datasets&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">datasets</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]],</span>
-        <span class="s2">&quot;Number of folders&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">folders</span><span class="p">[</span><span class="s2">&quot;total&quot;</span><span class="p">]],</span>
+        <span class="s2">"Number of files"</span><span class="p">:</span> <span class="p">[</span><span class="n">files</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]],</span>
+        <span class="s2">"Number of datasets"</span><span class="p">:</span> <span class="p">[</span><span class="n">datasets</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]],</span>
+        <span class="s2">"Number of folders"</span><span class="p">:</span> <span class="p">[</span><span class="n">folders</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]],</span>
     <span class="p">}</span>
     <span class="n">chart_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
-        <span class="n">data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Number of items&quot;</span><span class="p">],</span> <span class="n">orient</span><span class="o">=</span><span class="s2">&quot;index&quot;</span>
+        <span class="n">data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Number of items"</span><span class="p">],</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"index"</span>
     <span class="p">)</span>
     <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chart_data</span><span class="p">)</span>
     <span class="n">st</span><span class="o">.</span><span class="n">bar_chart</span><span class="p">(</span><span class="n">chart_data</span><span class="p">)</span>
 
     <span class="c1"># Listing items from the personal vault</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">subheader</span><span class="p">(</span><span class="s2">&quot;List selected items&quot;</span><span class="p">)</span>
-    <span class="n">option</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">radio</span><span class="p">(</span><span class="s2">&quot;Select EDP platform:&quot;</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;Files&quot;</span><span class="p">,</span> <span class="s2">&quot;Folders&quot;</span><span class="p">,</span> <span class="s2">&quot;Datasets&quot;</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">option</span> <span class="o">==</span> <span class="s2">&quot;Files&quot;</span><span class="p">:</span>
+    <span class="n">st</span><span class="o">.</span><span class="n">subheader</span><span class="p">(</span><span class="s2">"List selected items"</span><span class="p">)</span>
+    <span class="n">option</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">radio</span><span class="p">(</span><span class="s2">"Select EDP platform:"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"Files"</span><span class="p">,</span> <span class="s2">"Folders"</span><span class="p">,</span> <span class="s2">"Datasets"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">option</span> <span class="o">==</span> <span class="s2">"Files"</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
-            <span class="n">st</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="s2">&quot;- </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;filename&quot;</span><span class="p">]))</span>
-    <span class="k">elif</span> <span class="n">option</span> <span class="o">==</span> <span class="s2">&quot;Folders&quot;</span><span class="p">:</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="s2">"- </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"filename"</span><span class="p">]))</span>
+    <span class="k">elif</span> <span class="n">option</span> <span class="o">==</span> <span class="s2">"Folders"</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">folders</span><span class="p">:</span>
-            <span class="n">st</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="s2">&quot;- </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;filename&quot;</span><span class="p">]))</span>
-    <span class="k">elif</span> <span class="n">option</span> <span class="o">==</span> <span class="s2">&quot;Datasets&quot;</span><span class="p">:</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="s2">"- </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"filename"</span><span class="p">]))</span>
+    <span class="k">elif</span> <span class="n">option</span> <span class="o">==</span> <span class="s2">"Datasets"</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">datasets</span><span class="p">:</span>
-            <span class="n">st</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="s2">&quot;- </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;filename&quot;</span><span class="p">]))</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">markdown</span><span class="p">(</span><span class="s2">"- </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"filename"</span><span class="p">]))</span>
 
 
 <span class="c1"># Wrapping the Streamlit app with EDP OAuth2</span>
@@ -494,7 +494,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

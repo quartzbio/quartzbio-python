@@ -37,8 +37,8 @@
 <span id="quartzbio-contrib-streamlit-solvebio-auth-module"></span><h1>quartzbio.contrib.streamlit.solvebio_auth module<a class="headerlink" href="#module-quartzbio.contrib.streamlit.solvebio_auth" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="quartzbio.contrib.streamlit.solvebio_auth.QuartzBioOAuth2">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.streamlit.solvebio_auth.</span></span><span class="sig-name descname"><span class="pre">QuartzBioOAuth2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.streamlit.solvebio_auth.QuartzBioOAuth2" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Any]</span></code></p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.streamlit.solvebio_auth.</span></span><span class="sig-name descname"><span class="pre">QuartzBioOAuth2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_secret</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quartzbio'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.streamlit.solvebio_auth.QuartzBioOAuth2" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseOAuth2</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">Any</span></code>]]</p>
 <p>Class implementing OAuth2 for QuartzBio API</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="quartzbio.contrib.streamlit.solvebio_auth.QuartzBioOAuth2.OAUTH2_REVOKE_TOKEN_URL">
@@ -126,6 +126,13 @@
 <li class="toctree-l1"><a class="reference internal" href="filters.html">Filters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="querying_datasets_and_files.html">Querying Datasets and Files</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Applications in EDP</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="python_applications.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="r_shiny_applications.html">R/Shiny</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flask_applications.html">Flask</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spotfire_integration.html">Spotfire</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Changelog</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
@@ -142,7 +149,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

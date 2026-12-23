@@ -47,15 +47,15 @@
 
 <span class="c1"># Upload a file or retrieve one</span>
 <span class="n">vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
-<span class="n">csv_file</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">upload_file</span><span class="p">(</span><span class="s1">&#39;data.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;/&#39;</span><span class="p">)</span>
+<span class="n">csv_file</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">upload_file</span><span class="p">(</span><span class="s1">'data.csv'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
 
 <span class="c1"># Add some tags to the object</span>
-<span class="n">csv_file</span><span class="o">.</span><span class="n">tags</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;tag1&#39;</span><span class="p">,</span> <span class="s1">&#39;tag2&#39;</span><span class="p">]</span>
+<span class="n">csv_file</span><span class="o">.</span><span class="n">tags</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'tag1'</span><span class="p">,</span> <span class="s1">'tag2'</span><span class="p">]</span>
 <span class="n">csv_file</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
 <span class="c1"># There are also shortcuts to add and remove tags</span>
-<span class="n">csv_file</span><span class="o">.</span><span class="n">tag</span><span class="p">(</span><span class="s1">&#39;tag3&#39;</span><span class="p">)</span>
-<span class="n">csv_file</span><span class="o">.</span><span class="n">untag</span><span class="p">(</span><span class="s1">&#39;tag1&#39;</span><span class="p">)</span>
+<span class="n">csv_file</span><span class="o">.</span><span class="n">tag</span><span class="p">(</span><span class="s1">'tag3'</span><span class="p">)</span>
+<span class="n">csv_file</span><span class="o">.</span><span class="n">untag</span><span class="p">(</span><span class="s1">'tag1'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -66,10 +66,10 @@
 
 <span class="c1"># Upload a file or retrieve one</span>
 <span class="n">vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
-<span class="n">csv_file</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">upload_file</span><span class="p">(</span><span class="s1">&#39;data.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;/&#39;</span><span class="p">)</span>
+<span class="n">csv_file</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">upload_file</span><span class="p">(</span><span class="s1">'data.csv'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
 
 <span class="c1"># Add metadata to the object</span>
-<span class="n">csv_file</span><span class="o">.</span><span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;file_type&#39;</span><span class="p">:</span> <span class="s1">&#39;CSV&#39;</span><span class="p">,</span> <span class="s1">&#39;project&#39;</span><span class="p">:</span> <span class="s1">&#39;My Project&#39;</span><span class="p">}</span>
+<span class="n">csv_file</span><span class="o">.</span><span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'file_type'</span><span class="p">:</span> <span class="s1">'CSV'</span><span class="p">,</span> <span class="s1">'project'</span><span class="p">:</span> <span class="s1">'My Project'</span><span class="p">}</span>
 <span class="n">csv_file</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -82,19 +82,19 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">DatasetField</span>
 
 <span class="c1">#Get dataset</span>
-<span class="n">dataset</span><span class="o">=</span><span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;~/my_dataset&#39;</span><span class="p">)</span>
+<span class="n">dataset</span><span class="o">=</span><span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'~/my_dataset'</span><span class="p">)</span>
 
 <span class="c1">#Get dataset field to modify</span>
-<span class="n">field</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="s2">&quot;field_name&quot;</span><span class="p">)</span>
+<span class="n">field</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="s2">"field_name"</span><span class="p">)</span>
 
 <span class="c1">#View field entity type</span>
 <span class="n">field</span><span class="o">.</span><span class="n">entity_type</span>
 
 <span class="c1">#Output:</span>
-<span class="s1">&#39;gene&#39;</span>
+<span class="s1">'gene'</span>
 
 <span class="c1">#Change entity type</span>
-<span class="n">field</span><span class="o">.</span><span class="n">entity_type</span><span class="o">=</span><span class="s1">&#39;variant&#39;</span>
+<span class="n">field</span><span class="o">.</span><span class="n">entity_type</span><span class="o">=</span><span class="s1">'variant'</span>
 <span class="n">field</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
 <span class="c1">#Remove entity type</span>
@@ -111,40 +111,40 @@
 <p>The EDP Python and R clients provide the functionality to work with Global Beacons. Users with Admin permissions for a dataset can check the status of the Global Beacon on the dataset as well as enable or disable Global Beacons.</p>
 <p>When working with Global Beacons via API, the output will display the status attribute, which is either indexing, completed, or destroying, as well as the <code class="docutils literal notranslate"><span class="pre">progress_percent</span></code> attribute which describes the percentage of the task completed. While indexing is still in progress, users won’t be able to perform Global Beacon Search for that dataset. A dataset is available for Global Beacon Search when the <code class="docutils literal notranslate"><span class="pre">progress_percent</span></code> is 100 and the status is completed.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Getting the dataset</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;~/beacon-test-dataset&#39;</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'~/beacon-test-dataset'</span><span class="p">)</span>
 
 <span class="c1"># Enabling Global Beacon on dataset</span>
 <span class="n">dataset</span><span class="o">.</span><span class="n">enable_global_beacon</span><span class="p">()</span>
 
 <span class="c1"># Example Output:</span>
-<span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="mi">125</span><span class="p">,</span>
-<span class="s1">&#39;datastore_id&#39;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-<span class="s1">&#39;dataset_id&#39;</span><span class="p">:</span> <span class="mi">1658666726768179211</span><span class="p">,</span>
-<span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;indexing&#39;</span><span class="p">,</span>
-<span class="s1">&#39;progress_percent&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-<span class="s1">&#39;is_deleted&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+<span class="p">{</span><span class="s1">'id'</span><span class="p">:</span> <span class="mi">125</span><span class="p">,</span>
+<span class="s1">'datastore_id'</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+<span class="s1">'dataset_id'</span><span class="p">:</span> <span class="mi">1658666726768179211</span><span class="p">,</span>
+<span class="s1">'status'</span><span class="p">:</span> <span class="s1">'indexing'</span><span class="p">,</span>
+<span class="s1">'progress_percent'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">'is_deleted'</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
 
 <span class="c1"># Getting the status of global beacon on the dataset</span>
 <span class="n">dataset</span><span class="o">.</span><span class="n">get_global_beacon_status</span><span class="p">()</span>
 
 <span class="c1"># Example Output:</span>
-<span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="mi">125</span><span class="p">,</span>
-<span class="s1">&#39;datastore_id&#39;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-<span class="s1">&#39;dataset_id&#39;</span><span class="p">:</span> <span class="mi">1658666726768179211</span><span class="p">,</span>
-<span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;completed&#39;</span><span class="p">,</span>
-<span class="s1">&#39;progress_percent&#39;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
-<span class="s1">&#39;is_deleted&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+<span class="p">{</span><span class="s1">'id'</span><span class="p">:</span> <span class="mi">125</span><span class="p">,</span>
+<span class="s1">'datastore_id'</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+<span class="s1">'dataset_id'</span><span class="p">:</span> <span class="mi">1658666726768179211</span><span class="p">,</span>
+<span class="s1">'status'</span><span class="p">:</span> <span class="s1">'completed'</span><span class="p">,</span>
+<span class="s1">'progress_percent'</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+<span class="s1">'is_deleted'</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
 
 <span class="c1"># Disabling Global Beacon on dataset</span>
 <span class="n">dataset</span><span class="o">.</span><span class="n">disable_global_beacon</span><span class="p">()</span>
 
 <span class="c1"># Example Output:</span>
-<span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="mi">125</span><span class="p">,</span>
-<span class="s1">&#39;datastore_id&#39;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
-<span class="s1">&#39;dataset_id&#39;</span><span class="p">:</span> <span class="mi">1658666726768179211</span><span class="p">,</span>
-<span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;destroying&#39;</span><span class="p">,</span>
-<span class="s1">&#39;progress_percent&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-<span class="s1">&#39;is_deleted&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+<span class="p">{</span><span class="s1">'id'</span><span class="p">:</span> <span class="mi">125</span><span class="p">,</span>
+<span class="s1">'datastore_id'</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span>
+<span class="s1">'dataset_id'</span><span class="p">:</span> <span class="mi">1658666726768179211</span><span class="p">,</span>
+<span class="s1">'status'</span><span class="p">:</span> <span class="s1">'destroying'</span><span class="p">,</span>
+<span class="s1">'progress_percent'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="s1">'is_deleted'</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
 </pre></div>
 </div>
 <p>Users should note that upsert, overwrite, and delete commits are not yet supported by Global Beacon Search. If an indexed dataset has upsert, overwrite, or delete commits, Global Beacon search results may be inaccurate. To ensure accurate search results, users should copy the dataset (via the <a class="reference external" href="https://quartzbio.freshdesk.com/en/support/solutions/articles/73000614046">UI</a> or <a class="reference external" href="https://quartzbio.freshdesk.com/en/support/solutions/articles/73000613900">API</a>) and enable Global Beacons on the new one instead. For more information about commits, users can refer to the <a class="reference external" href="https://quartzbio.freshdesk.com/en/support/solutions/articles/73000613899">Importing Data</a> documentation.</p>
@@ -239,7 +239,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

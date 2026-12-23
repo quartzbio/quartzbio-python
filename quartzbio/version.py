@@ -3,4 +3,5 @@
 
 # This file should define a variable VERSION which we use as the
 # debugger version number.
-VERSION = "1.6.0"
+# Code generated or updated by AI
+VERSION = "1.6.1"

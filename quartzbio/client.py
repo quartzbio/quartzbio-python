@@ -61,21 +61,26 @@ def _handle_request_error(e):
         msg = QuartzBioError.default_message
         err = "%s: %s" % (type(e).__name__, str(e))
     else:
+        # Code generated or updated by AI
         msg = (
             "Unexpected error communicating with QuartzBio.\n"
             "It looks like there's probably a configuration "
             "issue locally.\nIf this problem persists, let us "
-            "know at support@quartzbio.com."
+            "know at help@quartz.bio."
         )
         err = "A %s was raised" % (type(e).__name__,)
 
-        if isinstance(e, (urllib3.exceptions.SSLError, ssl.SSLError)) or sys.version_info >= (3, 12):
-            err += ("\n\nThis is an SSLError. If you're using python 3.12, "
-                    "it could be because of stricter SSL requirements:\n"
-                    "https://docs.python.org/3/whatsnew/3.12.html\n"
-                    "https://docs.python.org/3/whatsnew/3.12.html\n"
-                    "Try upgrading urllib3 and certifi:\n"
-                    "  pip install --upgrade urllib3 certifi\n\n")
+        if isinstance(
+            e, (urllib3.exceptions.SSLError, ssl.SSLError)
+        ) or sys.version_info >= (3, 12):
+            err += (
+                "\n\nThis is an SSLError. If you're using python 3.12, "
+                "it could be because of stricter SSL requirements:\n"
+                "https://docs.python.org/3/whatsnew/3.12.html\n"
+                "https://docs.python.org/3/whatsnew/3.12.html\n"
+                "Try upgrading urllib3 and certifi:\n"
+                "  pip install --upgrade urllib3 certifi\n\n"
+            )
         elif str(e):
             err += " with error message %s" % (str(e),)
         else:
@@ -144,8 +149,13 @@ class QuartzBioClient(object):
         self._headers["User-Agent"] = ua
 
     def set_credentials(
-        self, host: str, token: str, token_type: Literal["Bearer", "Token"],
-        *, debug: bool = False, raise_on_missing: bool = True
+        self,
+        host: str,
+        token: str,
+        token_type: Literal["Bearer", "Token"],
+        *,
+        debug: bool = False,
+        raise_on_missing: bool = True,
     ):
         self._host, self._auth = authenticate(
             host, token, token_type, debug=debug, raise_on_missing=raise_on_missing
@@ -156,7 +166,16 @@ class QuartzBioClient(object):
             if self.retry_all:
                 logger.info("Retries enabled for all API requests")
                 retry_kwargs["allow_redirects"] = frozenset(
-                    ["HEAD", "GET", "PUT", "POST", "PATCH", "DELETE", "OPTIONS", "TRACE"]
+                    [
+                        "HEAD",
+                        "GET",
+                        "PUT",
+                        "POST",
+                        "PATCH",
+                        "DELETE",
+                        "OPTIONS",
+                        "TRACE",
+                    ]
                 )
             else:
                 logger.info("Retries enabled for read-only API requests")
@@ -169,7 +188,7 @@ class QuartzBioClient(object):
                     codes.service_unavailable,
                     codes.gateway_timeout,
                 ],
-                **retry_kwargs
+                **retry_kwargs,
             )
 
             # Use a session with a retry policy to handle
@@ -316,9 +335,7 @@ class QuartzBioClient(object):
                 # shouldn't happen, maybe in rare race conditions
                 raise QuartzBioError("No EDP API host was set!")
 
-            raise QuartzBioError(
-                f"Could not parse JSON response: {response.content}"
-            )
+            raise QuartzBioError(f"Could not parse JSON response: {response.content}")
 
     def validate_host_is_www_url(self, host):
         # returns corrected API's URL, if it suspects that host is a WWW url, not API

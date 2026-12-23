@@ -46,11 +46,11 @@
 <p>In Python:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vault</span>
 
-<span class="c1"># Create a vault by name (only if it doesn&#39;t exist) in your account domain</span>
-<span class="n">vault_x</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s1">&#39;Vault X&#39;</span><span class="p">)</span>
+<span class="c1"># Create a vault by name (only if it doesn't exist) in your account domain</span>
+<span class="n">vault_x</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s1">'Vault X'</span><span class="p">)</span>
 
 <span class="c1"># Create a vault (fails if it already exists)</span>
-<span class="n">vault_x</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Vault X&#39;</span><span class="p">)</span>
+<span class="n">vault_x</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'Vault X'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -63,19 +63,19 @@
 <span class="n">my_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
 
 <span class="c1"># Your personal vault also has the shortcut `~`</span>
-<span class="n">my_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;~&#39;</span><span class="p">)</span>
+<span class="n">my_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'~'</span><span class="p">)</span>
 
 <span class="c1"># Retrieve a shared vault by name</span>
-<span class="n">vault_x</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;Vault X&#39;</span><span class="p">)</span>
+<span class="n">vault_x</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'Vault X'</span><span class="p">)</span>
 
 <span class="c1"># Retrieve a vault from a different domain</span>
-<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:public&#39;</span><span class="p">)</span>
+<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:public'</span><span class="p">)</span>
 
 <span class="c1"># Retrieve a vault by ID</span>
-<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s1">&#39;19&#39;</span><span class="p">)</span>
+<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">retrieve</span><span class="p">(</span><span class="s1">'19'</span><span class="p">)</span>
 
 <span class="c1"># Retrieve all vaults which match a given Advanced search query</span>
-<span class="n">specific_user_vaults</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">&#39;user:john&#39;</span><span class="p">)</span>
+<span class="n">specific_user_vaults</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">'user:john'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -88,7 +88,7 @@
 <span class="n">vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
 
 <span class="c1"># Create the folder at the root of the vault (path is optional)</span>
-<span class="n">folder</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">create_folder</span><span class="p">(</span><span class="s1">&#39;new-folder&#39;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">&#39;/&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">create_folder</span><span class="p">(</span><span class="s1">'new-folder'</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">'/'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -101,7 +101,7 @@
 <span class="n">vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
 
 <span class="c1"># Upload your file into the root of the vault</span>
-<span class="n">vault</span><span class="o">.</span><span class="n">upload_file</span><span class="p">(</span><span class="s1">&#39;local/path/data.csv&#39;</span><span class="p">,</span> <span class="s1">&#39;/&#39;</span><span class="p">)</span>
+<span class="n">vault</span><span class="o">.</span><span class="n">upload_file</span><span class="p">(</span><span class="s1">'local/path/data.csv'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -110,16 +110,16 @@
 <p>Users can upload many files at once using the upload command built into EDP’s Python module. This command is designed to be “idempotent”, which means that if called more than once it will cross-check the files and upload only the local files and folders that do not yet exist in the vault. The comparison is performed by <code class="docutils literal notranslate"><span class="pre">file</span> <span class="pre">name</span></code> and by <code class="docutils literal notranslate"><span class="pre">file</span> <span class="pre">md5</span></code>.</p>
 <p>In Terminal:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Upload all the CSV files into the root of your personal vault</span>
-<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">&quot;~/&quot;</span> <span class="o">./*.</span><span class="n">csv</span>
+<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">"~/"</span> <span class="o">./*.</span><span class="n">csv</span>
 
 <span class="c1"># Create the target path if not exists</span>
-<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">&quot;~/some-non-existent-path&quot;</span> <span class="o">--</span><span class="n">create</span><span class="o">-</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="o">./*.</span><span class="n">csv</span>
+<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">"~/some-non-existent-path"</span> <span class="o">--</span><span class="n">create</span><span class="o">-</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="o">./*.</span><span class="n">csv</span>
 
 <span class="c1"># Upload CSV files, but exclude some of them by name</span>
-<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">&quot;~/&quot;</span> <span class="o">--</span><span class="n">exclude</span> <span class="n">old</span><span class="o">-</span><span class="n">csv</span><span class="o">-</span><span class="n">files</span><span class="o">/*</span>  <span class="o">./*.</span><span class="n">csv</span>
+<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">"~/"</span> <span class="o">--</span><span class="n">exclude</span> <span class="n">old</span><span class="o">-</span><span class="n">csv</span><span class="o">-</span><span class="n">files</span><span class="o">/*</span>  <span class="o">./*.</span><span class="n">csv</span>
 
 <span class="c1"># Run in dry run mode to see before running</span>
-<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">&quot;~/&quot;</span> <span class="o">--</span><span class="n">exclude</span> <span class="n">old</span><span class="o">-</span><span class="n">csv</span><span class="o">-</span><span class="n">files</span><span class="o">/*</span>  <span class="o">./*.</span><span class="n">csv</span> <span class="o">--</span><span class="n">dry</span><span class="o">-</span><span class="n">run</span>
+<span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">full</span><span class="o">-</span><span class="n">path</span> <span class="s2">"~/"</span> <span class="o">--</span><span class="n">exclude</span> <span class="n">old</span><span class="o">-</span><span class="n">csv</span><span class="o">-</span><span class="n">files</span><span class="o">/*</span>  <span class="o">./*.</span><span class="n">csv</span> <span class="o">--</span><span class="n">dry</span><span class="o">-</span><span class="n">run</span>
 
 <span class="c1"># For full usage:</span>
 <span class="n">quartzbio</span> <span class="n">upload</span> <span class="o">--</span><span class="n">help</span>
@@ -132,10 +132,10 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Object</span>
 
 <span class="c1"># Retrieve an existing file from your personal vault</span>
-<span class="n">csv_file</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;~/data.csv&#39;</span><span class="p">)</span>
+<span class="n">csv_file</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'~/data.csv'</span><span class="p">)</span>
 
 <span class="c1"># Download it to the current directory</span>
-<span class="n">csv_file</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;./&#39;</span><span class="p">)</span>
+<span class="n">csv_file</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">'./'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Users can also download more than one file in the same folder:</p>
@@ -144,37 +144,37 @@
 <span class="c1"># Retrieve a vault</span>
 <span class="n">vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
 
-<span class="n">folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s2">&quot;vault:/path/to/folder&quot;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s2">"vault:/path/to/folder"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">file_</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">files</span><span class="p">():</span>
      <span class="n">file_</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
 
 <span class="c1">#Search for a particular object in the vault</span>
-<span class="n">files</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">&#39;xyz&#39;</span><span class="p">,</span> <span class="n">object_type</span><span class="o">=</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">'xyz'</span><span class="p">,</span> <span class="n">object_type</span><span class="o">=</span><span class="s1">'file'</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
     <span class="n">file</span><span class="o">.</span><span class="n">download</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>The Python client can also be used to download individual files or entire folders:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download a single file</span>
-<span class="n">quartzbio</span> <span class="n">download</span> <span class="s2">&quot;~/path/to/file.txt&quot;</span> <span class="o">.</span>
+<span class="n">quartzbio</span> <span class="n">download</span> <span class="s2">"~/path/to/file.txt"</span> <span class="o">.</span>
 
 <span class="c1"># Download a folder</span>
-<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">&quot;~/path/to/folder&quot;</span> <span class="n">local_folder</span>
+<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">"~/path/to/folder"</span> <span class="n">local_folder</span>
 
 <span class="c1"># Download a folder, but exclude hidden files and folders</span>
-<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">&quot;~/path/to/folder&quot;</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">&quot;*/.*&quot;</span>
+<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">"~/path/to/folder"</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">"*/.*"</span>
 
 <span class="c1"># Download a folder, but exclude DS_store files</span>
-<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">&quot;~/path/to/folder&quot;</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">&quot;*/.DS_store&quot;</span>
+<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">"~/path/to/folder"</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">"*/.DS_store"</span>
 
 <span class="c1"># Download only PDF files within a folder</span>
 <span class="c1"># --include always supersedes --exclude</span>
-<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">&quot;~/path/to/folder&quot;</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">&quot;*&quot;</span> <span class="o">--</span><span class="n">include</span> <span class="s2">&quot;*.pdf&quot;</span>
+<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">"~/path/to/folder"</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">exclude</span> <span class="s2">"*"</span> <span class="o">--</span><span class="n">include</span> <span class="s2">"*.pdf"</span>
 
 <span class="c1"># The --delete flag will delete local files that do not match</span>
 <span class="c1"># those found in the vault. Always use the --dry-run mode first</span>
 <span class="c1"># with this option as it will delete files permanently.</span>
-<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">&quot;~/path/to/folder&quot;</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">delete</span> <span class="o">--</span><span class="n">dry</span><span class="o">-</span><span class="n">run</span>
+<span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">recursive</span> <span class="s2">"~/path/to/folder"</span> <span class="n">local_folder</span> <span class="o">--</span><span class="n">delete</span> <span class="o">--</span><span class="n">dry</span><span class="o">-</span><span class="n">run</span>
 
 <span class="c1"># For full usage:</span>
 <span class="n">quartzbio</span> <span class="n">download</span> <span class="o">--</span><span class="n">help</span>
@@ -190,10 +190,10 @@
 <span class="n">vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
 
 <span class="c1"># Search across files, folders, and datasets in the vault</span>
-<span class="n">objects</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">&#39;xyz&#39;</span><span class="p">)</span>
+<span class="n">objects</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">'xyz'</span><span class="p">)</span>
 
 <span class="c1"># Search for a particular object type: file/folder/dataset</span>
-<span class="n">files</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">&#39;xyz AND type:file&#39;</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">'xyz AND type:file'</span><span class="p">)</span>
 
 <span class="c1"># List all datasets in a vault</span>
 <span class="n">datasets</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">datasets</span><span class="p">()</span>
@@ -203,25 +203,25 @@
 <span class="n">datasets</span> <span class="o">=</span> <span class="n">folder</span><span class="o">.</span><span class="n">datasets</span><span class="p">()</span>
 
 <span class="c1"># Find all objects matching an exact filename</span>
-<span class="n">data_objects</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">objects</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">&#39;data.csv&#39;</span><span class="p">)</span>
+<span class="n">data_objects</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">objects</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'data.csv'</span><span class="p">)</span>
 
 <span class="c1"># Find files that contain a string</span>
-<span class="n">samples</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">&#39;tumor_sample_x&#39;</span><span class="p">)</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">'tumor_sample_x'</span><span class="p">)</span>
 
 <span class="c1"># Find files with a specific path</span>
-<span class="n">samples</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">&#39;/brca/october/samples&#39;</span><span class="p">)</span>
+<span class="n">samples</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">'/brca/october/samples'</span><span class="p">)</span>
 
 <span class="c1"># Find datasets</span>
-<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:public&#39;</span><span class="p">)</span>
-<span class="n">clinvar</span> <span class="o">=</span> <span class="n">public_vault</span><span class="o">.</span><span class="n">datasets</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">&#39;clinvar&#39;</span><span class="p">)</span>
+<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:public'</span><span class="p">)</span>
+<span class="n">clinvar</span> <span class="o">=</span> <span class="n">public_vault</span><span class="o">.</span><span class="n">datasets</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s1">'clinvar'</span><span class="p">)</span>
 
 <span class="c1"># List all the child folders of a specific folder (subfolders)</span>
-<span class="n">path</span> <span class="o">=</span> <span class="s1">&#39;quartzbio:public:/ClinVar&#39;</span>
+<span class="n">path</span> <span class="o">=</span> <span class="s1">'quartzbio:public:/ClinVar'</span>
 <span class="n">folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 <span class="n">child_folders</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">filename</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">folders</span><span class="p">()]</span>
 
 <span class="c1"># Get all the files in a folder recursively</span>
-<span class="n">path</span> <span class="o">=</span> <span class="s1">&#39;quartzbio:Public:/ClinVar&#39;</span>
+<span class="n">path</span> <span class="o">=</span> <span class="s1">'quartzbio:Public:/ClinVar'</span>
 <span class="n">folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 <span class="n">files</span> <span class="o">=</span> <span class="n">folder</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">recursive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
@@ -234,23 +234,23 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vault</span><span class="p">,</span> <span class="n">Object</span>
 
 <span class="c1"># Get the public vault</span>
-<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:public&#39;</span><span class="p">)</span>
+<span class="n">public_vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:public'</span><span class="p">)</span>
 <span class="c1"># Find datasets using regex</span>
-<span class="n">clinvar_v2</span> <span class="o">=</span> <span class="n">public_vault</span><span class="o">.</span><span class="n">datasets</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s1">&#39;/ClinVar/2.*&#39;</span><span class="p">)</span>
+<span class="n">clinvar_v2</span> <span class="o">=</span> <span class="n">public_vault</span><span class="o">.</span><span class="n">datasets</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s1">'/ClinVar/2.*'</span><span class="p">)</span>
 
 <span class="c1"># Search for all XML files</span>
-<span class="n">xml_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">filename</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">&#39;*.xml.gz AND type:file&#39;</span><span class="p">)]</span>
+<span class="n">xml_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">filename</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s1">'*.xml.gz AND type:file'</span><span class="p">)]</span>
 
 <span class="c1"># List the dataset ids of every dataset that has Outcome somewhere in the path</span>
-<span class="n">all_outcomes</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">Object</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s2">&quot;.*Outcome.*&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">&#39;dataset&#39;</span><span class="p">)]</span>
+<span class="n">all_outcomes</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">Object</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s2">".*Outcome.*"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'dataset'</span><span class="p">)]</span>
 
 <span class="c1"># List the filenames of all xml files within a specific path</span>
-<span class="n">path</span> <span class="o">=</span> <span class="s1">&#39;quartzbio:Public:/MEDLINE/2.3.4-2018&#39;</span>
+<span class="n">path</span> <span class="o">=</span> <span class="s1">'quartzbio:Public:/MEDLINE/2.3.4-2018'</span>
 <span class="n">folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-<span class="n">json_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">filename</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">.*.json.gz&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">path</span><span class="p">))]</span>
+<span class="n">json_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">filename</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s2">"</span><span class="si">{}</span><span class="s2">.*.json.gz"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">path</span><span class="p">))]</span>
 
 <span class="c1"># Unix style wildcards are supported too</span>
-<span class="n">json_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">filename</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">glob</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">*.json.gz&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">path</span><span class="p">))]</span>
+<span class="n">json_files</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">filename</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">glob</span><span class="o">=</span><span class="s2">"</span><span class="si">{}</span><span class="s2">*.json.gz"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">folder</span><span class="o">.</span><span class="n">path</span><span class="p">))]</span>
 </pre></div>
 </div>
 </section>
@@ -260,11 +260,11 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Object</span>
 
 <span class="c1"># Get the full path to the current and new folder where you want to move your files</span>
-<span class="n">new_folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s2">&quot;~/my/new/folder&quot;</span><span class="p">,</span> <span class="n">object_type</span><span class="o">=</span><span class="s2">&quot;folder&quot;</span><span class="p">)</span>
-<span class="n">current_folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s2">&quot;~/my/existing/folder&quot;</span><span class="p">,</span> <span class="n">object_type</span><span class="o">=</span><span class="s2">&quot;folder&quot;</span><span class="p">)</span>
+<span class="n">new_folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s2">"~/my/new/folder"</span><span class="p">,</span> <span class="n">object_type</span><span class="o">=</span><span class="s2">"folder"</span><span class="p">)</span>
+<span class="n">current_folder</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s2">"~/my/existing/folder"</span><span class="p">,</span> <span class="n">object_type</span><span class="o">=</span><span class="s2">"folder"</span><span class="p">)</span>
 
 <span class="c1"># Query current folder for the specific files</span>
-<span class="n">files</span> <span class="o">=</span> <span class="n">current_folder</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s2">&quot;my_search_string&quot;</span><span class="p">)</span>
+<span class="n">files</span> <span class="o">=</span> <span class="n">current_folder</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s2">"my_search_string"</span><span class="p">)</span>
 
 <span class="c1"># Change the parent id of each folder in order to move it to the new folder</span>
 <span class="k">for</span> <span class="n">file_</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
@@ -280,7 +280,7 @@
 
 <span class="c1"># Create an empty folder in your personal vault</span>
 <span class="n">vault</span> <span class="o">=</span> <span class="n">Vault</span><span class="o">.</span><span class="n">get_personal_vault</span><span class="p">()</span>
-<span class="n">folder</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">create_folder</span><span class="p">(</span><span class="s1">&#39;test-delete-folder&#39;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">&#39;/&#39;</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">vault</span><span class="o">.</span><span class="n">create_folder</span><span class="p">(</span><span class="s1">'test-delete-folder'</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s1">'/'</span><span class="p">)</span>
 
 <span class="c1"># Deletion of any object requires a confirmation from the user.</span>
 <span class="c1"># You can disable this confirmation by passing the `force=True` flag.</span>
@@ -735,7 +735,7 @@ For correct work of the API, you need to change <code class="docutils literal no
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

@@ -86,32 +86,32 @@
 <span class="n">sf_field_list</span> <span class="o">=</span> <span class="p">{}</span>
 
 <span class="n">pd_data_type_map</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;string&quot;</span><span class="p">:</span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;text&quot;</span><span class="p">:</span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;auto&quot;</span><span class="p">:</span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;integer&quot;</span><span class="p">:</span><span class="s2">&quot;int64&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;long&quot;</span><span class="p">:</span><span class="s2">&quot;int64&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;double&quot;</span><span class="p">:</span><span class="s2">&quot;float64&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;float&quot;</span><span class="p">:</span><span class="s2">&quot;float64&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;boolean&quot;</span><span class="p">:</span><span class="s2">&quot;bool&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;date&quot;</span><span class="p">:</span><span class="s2">&quot;datetime64&quot;</span>
+    <span class="s2">"string"</span><span class="p">:</span><span class="s2">"object"</span><span class="p">,</span>
+    <span class="s2">"text"</span><span class="p">:</span><span class="s2">"object"</span><span class="p">,</span>
+    <span class="s2">"auto"</span><span class="p">:</span><span class="s2">"object"</span><span class="p">,</span>
+    <span class="s2">"integer"</span><span class="p">:</span><span class="s2">"int64"</span><span class="p">,</span>
+    <span class="s2">"long"</span><span class="p">:</span><span class="s2">"int64"</span><span class="p">,</span>
+    <span class="s2">"double"</span><span class="p">:</span><span class="s2">"float64"</span><span class="p">,</span>
+    <span class="s2">"float"</span><span class="p">:</span><span class="s2">"float64"</span><span class="p">,</span>
+    <span class="s2">"boolean"</span><span class="p">:</span><span class="s2">"bool"</span><span class="p">,</span>
+    <span class="s2">"date"</span><span class="p">:</span><span class="s2">"datetime64"</span>
 <span class="p">}</span>
 
 <span class="n">sf_data_type_map</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;string&quot;</span><span class="p">:</span><span class="s2">&quot;String&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;text&quot;</span><span class="p">:</span><span class="s2">&quot;String&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;auto&quot;</span><span class="p">:</span><span class="s2">&quot;String&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;integer&quot;</span><span class="p">:</span><span class="s2">&quot;Integer&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;long&quot;</span><span class="p">:</span><span class="s2">&quot;LongInteger&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;double&quot;</span><span class="p">:</span><span class="s2">&quot;Real&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;float&quot;</span><span class="p">:</span><span class="s2">&quot;Real&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;boolean&quot;</span><span class="p">:</span><span class="s2">&quot;Boolean&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;date&quot;</span><span class="p">:</span><span class="s2">&quot;DateTime&quot;</span>
+    <span class="s2">"string"</span><span class="p">:</span><span class="s2">"String"</span><span class="p">,</span>
+    <span class="s2">"text"</span><span class="p">:</span><span class="s2">"String"</span><span class="p">,</span>
+    <span class="s2">"auto"</span><span class="p">:</span><span class="s2">"String"</span><span class="p">,</span>
+    <span class="s2">"integer"</span><span class="p">:</span><span class="s2">"Integer"</span><span class="p">,</span>
+    <span class="s2">"long"</span><span class="p">:</span><span class="s2">"LongInteger"</span><span class="p">,</span>
+    <span class="s2">"double"</span><span class="p">:</span><span class="s2">"Real"</span><span class="p">,</span>
+    <span class="s2">"float"</span><span class="p">:</span><span class="s2">"Real"</span><span class="p">,</span>
+    <span class="s2">"boolean"</span><span class="p">:</span><span class="s2">"Boolean"</span><span class="p">,</span>
+    <span class="s2">"date"</span><span class="p">:</span><span class="s2">"DateTime"</span>
 <span class="p">}</span>
 
 <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">field_info</span><span class="p">:</span>
-    <span class="n">pd_field_list</span><span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">pd_data_type_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span><span class="s2">&quot;object&quot;</span><span class="p">))</span>
-    <span class="n">sf_field_list</span><span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">=</span><span class="n">sf_data_type_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span><span class="s2">&quot;String&quot;</span><span class="p">)</span>
+    <span class="n">pd_field_list</span><span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">pd_data_type_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span><span class="s2">"object"</span><span class="p">))</span>
+    <span class="n">sf_field_list</span><span class="p">[</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">]</span><span class="o">=</span><span class="n">sf_data_type_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span><span class="s2">"String"</span><span class="p">)</span>
 
 <span class="n">qb_data_set</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">returned_data_set</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="n">pd_field_list</span><span class="p">)</span>
 <span class="n">spotfire</span><span class="o">.</span><span class="n">set_spotfire_types</span><span class="p">(</span><span class="n">qb_data_set</span><span class="p">,</span> <span class="n">sf_field_list</span><span class="p">)</span>
@@ -257,7 +257,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

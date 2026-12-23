@@ -15,10 +15,11 @@ class QuartzBioError(Exception):
     """Exceptions tailored to the kinds of errors from a QuartzBio API
     request"""
 
+    # Code generated or updated by AI
     default_message = (
         "Unexpected error communicating with QuartzBio. "
         "If this problem persists, let us know at "
-        "support@quartzbio.com."
+        "help@quartz.bio."
     )
 
     def __init__(self, message=None, response=None):

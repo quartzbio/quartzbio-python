@@ -19,14 +19,17 @@ class QuartzBioStreamlit:
         """Streamlit component for logging into QuartzBio"""
 
         st.title("Secure Streamlit App")
+        # Code generated or updated by AI
         st.write(
             """
             <h4>
                 <a target="_self" href="{}">Log in to QuartzBio to continue</a>
             </h4>
             This app requires a QuartzBio account. <br>
-            <a href="mailto:support@quartzbio.com">Contact Support</a>
-            """.format(authorization_url),
+            <a href="mailto:help@quartz.bio">Contact Support</a>
+            """.format(
+                authorization_url
+            ),
             unsafe_allow_html=True,
         )
 

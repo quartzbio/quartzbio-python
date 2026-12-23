@@ -115,7 +115,8 @@ class Login extends Component {
                     {'This app requires a QuartzBio account.'}
                   </span>
                   <br />
-                  <a href={'mailto:support@quartzbio.com'}>
+                  {/* Code generated or updated by AI */}
+                  <a href={'mailto:help@quartz.bio'}>
                     {'Contact Support'}
                   </a>
                 </div>

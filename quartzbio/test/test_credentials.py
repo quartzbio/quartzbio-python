@@ -76,17 +76,17 @@ class TestCredentials(unittest.TestCase):
             f"Should not find removed credentials for host {quartzbio.get_api_host()}",
         )
 
+        # Code generated or updated by AI
         pair = (
-            "testagain@quartzbio.com",
+            "testagain@quartz.bio",
             "b00b00",
         )
         creds.save_credentials(*pair)
         auths = creds.get_credentials()
         self.assertTrue(
             auths is not None,
-            "Should get newly set credentials for " "host {0}".format(
-                quartzbio.get_api_host()
-            ),
+            "Should get newly set credentials for "
+            "host {0}".format(quartzbio.get_api_host()),
         )
 
         expected = (quartzbio.get_api_host(), pair[0], "Bearer", pair[1])

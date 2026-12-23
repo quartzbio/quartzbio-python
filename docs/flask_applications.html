@@ -43,21 +43,21 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">client</span>
 
 <span class="c1">#EDP supports wildcard URIs. If a hosted app has a dynamic value in the URL, such as:</span>
-<span class="s2">&quot;https://my-app.my-dash-apps.net/notebookSession/123456/_oauth-redirect&quot;</span>
+<span class="s2">"https://my-app.my-dash-apps.net/notebookSession/123456/_oauth-redirect"</span>
 <span class="c1">#here `123456` is a session ID that changes for each session, then the redirect URI can be provided as:</span>
-<span class="s2">&quot;https://my-app.my-dash-apps.net/notebookSession/*/_oauth-redirect&quot;</span>
+<span class="s2">"https://my-app.my-dash-apps.net/notebookSession/*/_oauth-redirect"</span>
 
 <span class="c1"># Create the app (only do this once per application)</span>
 <span class="c1"># Using an example Flask app OAuth2 redirect URL:</span>
 <span class="n">my_app</span> <span class="o">=</span> <span class="n">Application</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s1">&#39;My Flask App&#39;</span><span class="p">,</span>
-    <span class="n">redirect_uris</span><span class="o">=</span><span class="s1">&#39;http://127.0.0.1:5000/callback&#39;</span><span class="p">)</span>
+    <span class="n">name</span><span class="o">=</span><span class="s1">'My Flask App'</span><span class="p">,</span>
+    <span class="n">redirect_uris</span><span class="o">=</span><span class="s1">'http://127.0.0.1:5000/callback'</span><span class="p">)</span>
 
-<span class="c1"># Print the app&#39;s client ID</span>
+<span class="c1"># Print the app's client ID</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">my_app</span><span class="o">.</span><span class="n">client_id</span><span class="p">)</span>
 
-<span class="c1"># Print the app&#39;s client secret</span>
-<span class="n">secret</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/v2/applications/{APP-CLIENT-ID}/secret&quot;</span><span class="p">,</span> <span class="p">{})[</span><span class="s1">&#39;client_secret&#39;</span><span class="p">]</span>
+<span class="c1"># Print the app's client secret</span>
+<span class="n">secret</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/v2/applications/{APP-CLIENT-ID}/secret"</span><span class="p">,</span> <span class="p">{})[</span><span class="s1">'client_secret'</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">secret</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -74,71 +74,71 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">quartzbio</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">Flask</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
-<span class="n">app</span><span class="o">.</span><span class="n">secret_key</span> <span class="o">=</span> <span class="s2">&quot;your_flask_secret_key&quot;</span>
+<span class="n">app</span><span class="o">.</span><span class="n">secret_key</span> <span class="o">=</span> <span class="s2">"your_flask_secret_key"</span>
 
 <span class="c1"># Replace these values with your QuartzBio EDP client_id and client_secret</span>
 <span class="c1"># You may also request a client ID and secret from our support team</span>
-<span class="n">CLIENT_ID</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{CLIENT_ID}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="n">CLIENT_SECRET</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{CLIENT_SECRET}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">CLIENT_ID</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"</span><span class="si">{CLIENT_ID}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">CLIENT_SECRET</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"</span><span class="si">{CLIENT_SECRET}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Set this to the web-app you would like to connect to</span>
-<span class="n">DOMAIN</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{DOMAIN}</span><span class="s2">&quot;</span>
+<span class="n">DOMAIN</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{DOMAIN}</span><span class="s2">"</span>
 
 <span class="c1"># Set this to your local redirect URI (OAuth2 redirect)</span>
 <span class="c1"># this must also be set in the application configured in the EDP</span>
-<span class="n">REDIRECT_URI</span> <span class="o">=</span> <span class="s2">&quot;http://127.0.0.1:5000/callback&quot;</span>
+<span class="n">REDIRECT_URI</span> <span class="o">=</span> <span class="s2">"http://127.0.0.1:5000/callback"</span>
 
 <span class="c1"># Do not change these parameters</span>
-<span class="n">API_HOST</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;https://</span><span class="si">{</span><span class="n">DOMAIN</span><span class="si">}</span><span class="s2">.api.edp.aws.quartz.bio&quot;</span>
-<span class="n">WEB_HOST</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;https://</span><span class="si">{</span><span class="n">DOMAIN</span><span class="si">}</span><span class="s2">.edp.aws.quartz.bio&quot;</span>
-<span class="n">AUTH_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">WEB_HOST</span><span class="si">}</span><span class="s2">/authorize&quot;</span>
-<span class="n">TOKEN_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">API_HOST</span><span class="si">}</span><span class="s2">/v1/oauth2/token&quot;</span>
+<span class="n">API_HOST</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"https://</span><span class="si">{</span><span class="n">DOMAIN</span><span class="si">}</span><span class="s2">.api.edp.aws.quartz.bio"</span>
+<span class="n">WEB_HOST</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"https://</span><span class="si">{</span><span class="n">DOMAIN</span><span class="si">}</span><span class="s2">.edp.aws.quartz.bio"</span>
+<span class="n">AUTH_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">WEB_HOST</span><span class="si">}</span><span class="s2">/authorize"</span>
+<span class="n">TOKEN_URL</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_HOST</span><span class="si">}</span><span class="s2">/v1/oauth2/token"</span>
 
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">():</span>
-    <span class="c1"># Redirect user to QuartzBio&#39;s OAuth2 endpoint</span>
-    <span class="k">if</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;access_token&quot;</span><span class="p">):</span>
+    <span class="c1"># Redirect user to QuartzBio's OAuth2 endpoint</span>
+    <span class="k">if</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"access_token"</span><span class="p">):</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">quartzbio</span><span class="o">.</span><span class="n">QuartzBioClient</span><span class="p">(</span>
-            <span class="n">host</span><span class="o">=</span><span class="n">API_HOST</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="n">session</span><span class="p">[</span><span class="s2">&quot;access_token&quot;</span><span class="p">],</span> <span class="n">token_type</span><span class="o">=</span><span class="s2">&quot;Bearer&quot;</span>
+            <span class="n">host</span><span class="o">=</span><span class="n">API_HOST</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="n">session</span><span class="p">[</span><span class="s2">"access_token"</span><span class="p">],</span> <span class="n">token_type</span><span class="o">=</span><span class="s2">"Bearer"</span>
         <span class="p">)</span>
 
         <span class="c1"># Return HTML with current user</span>
         <span class="n">user</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">User</span><span class="o">.</span><span class="n">retrieve</span><span class="p">()</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Logged-in as: </span><span class="si">{</span><span class="n">user</span><span class="o">.</span><span class="n">full_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">200</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Logged-in as: </span><span class="si">{</span><span class="n">user</span><span class="o">.</span><span class="n">full_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="mi">200</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">auth_endpoint</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">AUTH_URL</span><span class="si">}</span><span class="s2">?client_id=</span><span class="si">{</span><span class="n">CLIENT_ID</span><span class="si">}</span><span class="s2">&amp;redirect_uri=</span><span class="si">{</span><span class="n">REDIRECT_URI</span><span class="si">}</span><span class="s2">&amp;response_type=code&quot;</span>
+        <span class="n">auth_endpoint</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">AUTH_URL</span><span class="si">}</span><span class="s2">?client_id=</span><span class="si">{</span><span class="n">CLIENT_ID</span><span class="si">}</span><span class="s2">&amp;redirect_uri=</span><span class="si">{</span><span class="n">REDIRECT_URI</span><span class="si">}</span><span class="s2">&amp;response_type=code"</span>
         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">auth_endpoint</span><span class="p">)</span>
 
 
-<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/callback&quot;</span><span class="p">)</span>
+<span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/callback"</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">():</span>
     <span class="c1"># Get the authorization code from the API redirect</span>
-    <span class="n">code</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;code&quot;</span><span class="p">)</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"code"</span><span class="p">)</span>
 
     <span class="c1"># Exchange the code for an access token</span>
     <span class="n">token_data</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;grant_type&quot;</span><span class="p">:</span> <span class="s2">&quot;authorization_code&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;code&quot;</span><span class="p">:</span> <span class="n">code</span><span class="p">,</span>
-        <span class="s2">&quot;redirect_uri&quot;</span><span class="p">:</span> <span class="n">REDIRECT_URI</span><span class="p">,</span>
-        <span class="s2">&quot;client_id&quot;</span><span class="p">:</span> <span class="n">CLIENT_ID</span><span class="p">,</span>
-        <span class="s2">&quot;client_secret&quot;</span><span class="p">:</span> <span class="n">CLIENT_SECRET</span><span class="p">,</span>
+        <span class="s2">"grant_type"</span><span class="p">:</span> <span class="s2">"authorization_code"</span><span class="p">,</span>
+        <span class="s2">"code"</span><span class="p">:</span> <span class="n">code</span><span class="p">,</span>
+        <span class="s2">"redirect_uri"</span><span class="p">:</span> <span class="n">REDIRECT_URI</span><span class="p">,</span>
+        <span class="s2">"client_id"</span><span class="p">:</span> <span class="n">CLIENT_ID</span><span class="p">,</span>
+        <span class="s2">"client_secret"</span><span class="p">:</span> <span class="n">CLIENT_SECRET</span><span class="p">,</span>
     <span class="p">}</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">TOKEN_URL</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">token_data</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="s2">&quot;access_token&quot;</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
-        <span class="n">session</span><span class="p">[</span><span class="s2">&quot;access_token&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;access_token&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"access_token"</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="n">session</span><span class="p">[</span><span class="s2">"access_token"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"access_token"</span><span class="p">]</span>
 
         <span class="c1"># Now you can use this token to make API requests to the EDP</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Authenticated successfully!&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Authenticated successfully!"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;Authentication failed!&quot;</span><span class="p">,</span> <span class="mi">400</span>
+        <span class="k">return</span> <span class="s2">"Authentication failed!"</span><span class="p">,</span> <span class="mi">400</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">debug</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -230,7 +230,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

@@ -59,8 +59,8 @@
 <p>In Python:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-<span class="c1"># Create a new, empty dataset in your personal vault (represented by &quot;~/&quot;)</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s1">&#39;~/my_dataset&#39;</span><span class="p">)</span>
+<span class="c1"># Create a new, empty dataset in your personal vault (represented by "~/")</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s1">'~/my_dataset'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>When creating the dataset, users can supply a number of optional parameters:</p>
@@ -141,39 +141,39 @@
 
 <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span>
-        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;my_string_field&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Just a string&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;data_type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;is_list&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s2">&quot;is_hidden&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s2">&quot;ordering&quot;</span><span class="p">:</span> <span class="mi">0</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"my_string_field"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"Just a string"</span><span class="p">,</span>
+        <span class="s2">"data_type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span>
+        <span class="s2">"is_list"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"is_hidden"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"ordering"</span><span class="p">:</span> <span class="mi">0</span>
     <span class="p">},</span>
     <span class="p">{</span>
-        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;gene_symbol&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;HUGO gene symbol&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;data_type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;entity_type&quot;</span><span class="p">:</span> <span class="s2">&quot;gene&quot;</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"gene_symbol"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"HUGO gene symbol"</span><span class="p">,</span>
+        <span class="s2">"data_type"</span><span class="p">:</span> <span class="s2">"string"</span><span class="p">,</span>
+        <span class="s2">"entity_type"</span><span class="p">:</span> <span class="s2">"gene"</span>
     <span class="p">}</span>
 <span class="p">]</span>
 
-<span class="n">dataset_full_path</span> <span class="o">=</span> <span class="s1">&#39;~/python_examples/my_fields_dataset&#39;</span>
+<span class="n">dataset_full_path</span> <span class="o">=</span> <span class="s1">'~/python_examples/my_fields_dataset'</span>
 
 <span class="c1">## Fields, capacity, and other optional parameters can be set during dataset creation</span>
 <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span>
     <span class="n">dataset_full_path</span><span class="p">,</span>
     <span class="n">fields</span><span class="o">=</span><span class="n">fields</span><span class="p">,</span>
-    <span class="n">capacity</span><span class="o">=</span><span class="s1">&#39;small&#39;</span>
+    <span class="n">capacity</span><span class="o">=</span><span class="s1">'small'</span>
 <span class="p">)</span>
 
 <span class="c1">## If the dataset already exists, you can add additional fields:</span>
 <span class="n">DatasetField</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
     <span class="n">dataset_id</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;my_new_field&quot;</span><span class="p">,</span>
-    <span class="n">data_type</span><span class="o">=</span><span class="s2">&quot;string&quot;</span><span class="p">)</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"my_new_field"</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="o">=</span><span class="s2">"string"</span><span class="p">)</span>
 
 <span class="c1">## Fields can also be edited</span>
-<span class="n">field</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="s2">&quot;my_string_field&quot;</span><span class="p">)</span>
-<span class="n">field</span><span class="o">.</span><span class="n">description</span> <span class="o">=</span> <span class="s2">&quot;A new description&quot;</span>
+<span class="n">field</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="s2">"my_string_field"</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">description</span> <span class="o">=</span> <span class="s2">"A new description"</span>
 <span class="n">field</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -196,12 +196,12 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
 <span class="c1">## Retrieve the source dataset</span>
-<span class="n">source</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span>
 <span class="c1">## Create your new target dataset</span>
-<span class="n">target</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s1">&#39;~/python_examples/clinvar&#39;</span><span class="p">)</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s1">'~/python_examples/clinvar'</span><span class="p">)</span>
 
 <span class="c1">## Copy all variants in BRCA1</span>
-<span class="n">query</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">&#39;BRCA1&#39;</span><span class="p">)</span>
+<span class="n">query</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">'BRCA1'</span><span class="p">)</span>
 <span class="n">query</span><span class="o">.</span><span class="n">migrate</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -212,20 +212,20 @@
 <p>The following example renames the field of the dataset through a dataset migration:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sb</span>
 
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">sb</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s2">&quot;dataset_id&quot;</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">sb</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">get_or_create_by_full_path</span><span class="p">(</span><span class="s2">"dataset_id"</span><span class="p">)</span>
 
 <span class="c1">## We want to transform the data by passing target_fields.</span>
-<span class="c1">## Because there is no &quot;rename&quot; functionality, the workaround is to create new fields from with the values from the old fields. Set is_transient=TRUE for the old fields so that they are just temporarily used during data transform, and not included in the output.</span>
+<span class="c1">## Because there is no "rename" functionality, the workaround is to create new fields from with the values from the old fields. Set is_transient=TRUE for the old fields so that they are just temporarily used during data transform, and not included in the output.</span>
 <span class="c1">## The new fields just take the value of the old fields.</span>
 <span class="n">target_fields</span> <span class="o">=</span> <span class="p">[</span>
                <span class="p">{</span>
-                      <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;old_field_name&quot;</span><span class="p">,</span>
-                      <span class="s2">&quot;is_transient&quot;</span><span class="p">:</span> <span class="kc">True</span>
+                      <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"old_field_name"</span><span class="p">,</span>
+                      <span class="s2">"is_transient"</span><span class="p">:</span> <span class="kc">True</span>
                <span class="p">},</span>
                <span class="p">{</span>
-                      <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;new_field_name&quot;</span><span class="p">,</span>
-                      <span class="s2">&quot;data_type&quot;</span><span class="p">:</span> <span class="s1">&#39;string&#39;</span><span class="p">,</span>
-                      <span class="s2">&quot;expression&quot;</span><span class="p">:</span> <span class="s2">&quot;record.old_field_name&quot;</span>
+                      <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"new_field_name"</span><span class="p">,</span>
+                      <span class="s2">"data_type"</span><span class="p">:</span> <span class="s1">'string'</span><span class="p">,</span>
+                      <span class="s2">"expression"</span><span class="p">:</span> <span class="s2">"record.old_field_name"</span>
                <span class="p">}</span>
  <span class="p">]</span>
 
@@ -770,7 +770,7 @@ For correct work of the API, you need to change <code class="docutils literal no
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

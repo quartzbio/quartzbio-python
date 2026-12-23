@@ -43,13 +43,13 @@
 
 <span class="c1">#Filter ClinVar dataset to pathogenic variants</span>
 
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span>
-<span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">clinical_significance</span><span class="o">=</span><span class="s1">&#39;pathogenic&#39;</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">clinical_significance</span><span class="o">=</span><span class="s1">'pathogenic'</span><span class="p">)</span>
 
 <span class="c1">#Filter ClinVar file to pathogenic variants</span>
 
-<span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz&#39;</span><span class="p">)</span>
-<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">clinical_significance</span><span class="o">=</span><span class="s1">&#39;pathogenic&#39;</span><span class="p">)</span>
+<span class="n">clinvar</span> <span class="o">=</span> <span class="n">Object</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/ClinVar-5-2-0-20210110-Variants-GRCH37-1425664822266145048-20221110194518.json.gz'</span><span class="p">)</span>
+<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">clinical_significance</span><span class="o">=</span><span class="s1">'pathogenic'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Filters can be modified using “filter actions”, which let users adjust the condition of a filter. To specify a filter action, users can append it to the field name when building a filter:</p>
@@ -106,19 +106,19 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
 <span class="c1">#Query Dataset</span>
-<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
 
 <span class="c1"># Equals match</span>
-<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">&#39;BRCA1&#39;</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">'BRCA1'</span><span class="p">)</span>
 
 <span class="c1"># Equals match (in list)</span>
-<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene__in</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;BRCA1&#39;</span><span class="p">,</span> <span class="s1">&#39;BRCA2&#39;</span><span class="p">])</span>
+<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene__in</span><span class="o">=</span><span class="p">[</span><span class="s1">'BRCA1'</span><span class="p">,</span> <span class="s1">'BRCA2'</span><span class="p">])</span>
 
 <span class="c1"># Regular expression match</span>
-<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene__regexp</span><span class="o">=</span><span class="s1">&#39;BRCA[12]&#39;</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene__regexp</span><span class="o">=</span><span class="s1">'BRCA[12]'</span><span class="p">)</span>
 
 <span class="c1"># Prefix match</span>
-<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene__prefix</span><span class="o">=</span><span class="s1">&#39;BRCA&#39;</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">gene__prefix</span><span class="o">=</span><span class="s1">'BRCA'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -127,10 +127,10 @@
 <p>Long (paragraph-length) fields typically use the <code class="docutils literal notranslate"><span class="pre">text</span></code> data type. The <code class="docutils literal notranslate"><span class="pre">&quot;contains&quot;</span></code> filter in text fields works more like a search than a filter. Results that match the search term are brought back in the order of relevance.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/MEDLINE/2.3.4-2018/MEDLINE-sample&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/MEDLINE/2.3.4-2018/MEDLINE-sample'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
 
 <span class="c1"># Contains match for text fields</span>
-<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">abstract__contains</span><span class="o">=</span><span class="s1">&#39;diabetes&#39;</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">abstract__contains</span><span class="o">=</span><span class="s1">'diabetes'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -139,7 +139,7 @@
 <p>Numeric and date fields can be filtered by exact match, exact match in a list (<code class="docutils literal notranslate"><span class="pre">in</span></code>), half-open range match (<code class="docutils literal notranslate"><span class="pre">range</span></code>), and standard operators (<code class="docutils literal notranslate"><span class="pre">gt</span></code>, <code class="docutils literal notranslate"><span class="pre">lt</span></code>, <code class="docutils literal notranslate"><span class="pre">gte</span></code>, <code class="docutils literal notranslate"><span class="pre">lte</span></code>). Dates are in the format <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
 
 <span class="c1"># Equals match</span>
 <span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">ORIGIN</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
@@ -160,13 +160,13 @@
 <p>EDP-supported <a class="reference external" href="https://quartzbio.github.io/quartzbio-python/metadata_and_global_beacons.html#entities">Entities</a> can be used for filtering, without requiring the exact field name that the Entity resides in. The entity filters are only compatible with datasets.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-<span class="n">clinvar</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span>
+<span class="n">clinvar</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span>
 
 <span class="c1"># Gene entity query</span>
-<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;gene&#39;</span><span class="p">,</span> <span class="s1">&#39;BRCA2&#39;</span><span class="p">]])</span>
+<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s1">'gene'</span><span class="p">,</span> <span class="s1">'BRCA2'</span><span class="p">]])</span>
 
 <span class="c1"># Variant entity query</span>
-<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;variant&#39;</span><span class="p">,</span> <span class="s1">&#39;GRCH37-13-32890599-32890599-C&#39;</span><span class="p">]])</span>
+<span class="n">clinvar</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s1">'variant'</span><span class="p">,</span> <span class="s1">'GRCH37-13-32890599-32890599-C'</span><span class="p">]])</span>
 </pre></div>
 </div>
 </section>
@@ -176,24 +176,24 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
 <span class="c1"># GRCh37</span>
-<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
 
 <span class="c1"># GRCh38</span>
-<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH38&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH38'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
 
 <span class="c1"># Position (all overlapping features) - these two queries are equivalent</span>
-<span class="n">q</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="s1">&#39;chr11&#39;</span><span class="p">,</span> <span class="mi">18313400</span><span class="p">)</span>
-<span class="n">q</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">&#39;11&#39;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mi">18313400</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="s1">'chr11'</span><span class="p">,</span> <span class="mi">18313400</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">'11'</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mi">18313400</span><span class="p">)</span>
 
 <span class="c1"># Exact position only</span>
-<span class="n">q</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">&#39;11&#39;</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mi">17552955</span><span class="p">,</span> <span class="n">exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">position</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">'11'</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="mi">17552955</span><span class="p">,</span> <span class="n">exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Range (all overlapping features) - these two queries are equivalent</span>
-<span class="n">q</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="s1">&#39;chr11&#39;</span><span class="p">,</span> <span class="mi">18313300</span><span class="p">,</span> <span class="mi">18315000</span><span class="p">)</span>
-<span class="n">q</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">&#39;11&#39;</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">18313300</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">18315000</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="s1">'chr11'</span><span class="p">,</span> <span class="mi">18313300</span><span class="p">,</span> <span class="mi">18315000</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">'11'</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">18313300</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">18315000</span><span class="p">)</span>
 
 <span class="c1"># Exact range only</span>
-<span class="n">q</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">&#39;11&#39;</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">18313399</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">18313403</span><span class="p">,</span> <span class="n">exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="n">chromosome</span><span class="o">=</span><span class="s1">'11'</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">18313399</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">18313403</span><span class="p">,</span> <span class="n">exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -203,18 +203,18 @@
 <p>When manually writing queries in JSON, users can combine and nest filters using boolean operators (‘and’, ‘or’, ‘not’). In the Python client, users can combine filters using the <code class="docutils literal notranslate"><span class="pre">Filter</span></code> and <code class="docutils literal notranslate"><span class="pre">GenomicFilter</span></code> classes (”<code class="docutils literal notranslate"><span class="pre">&amp;</span></code>” for “and”, “<code class="docutils literal notranslate"><span class="pre">|</span></code>” for “or”, and “<code class="docutils literal notranslate"><span class="pre">~</span></code>” for “not”).</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">Filter</span>
 
-<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37'</span><span class="p">)</span><span class="o">.</span><span class="n">query</span><span class="p">()</span>
 
 <span class="c1"># AND</span>
-<span class="n">f</span> <span class="o">=</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">&#39;BRCA1&#39;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">Filter</span><span class="p">(</span><span class="n">clinical_significance</span><span class="o">=</span><span class="s1">&#39;pathogenic&#39;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">'BRCA1'</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">Filter</span><span class="p">(</span><span class="n">clinical_significance</span><span class="o">=</span><span class="s1">'pathogenic'</span><span class="p">)</span>
 <span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
 <span class="c1"># OR</span>
-<span class="n">f</span> <span class="o">=</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">&#39;BRCA1&#39;</span><span class="p">)</span> <span class="o">|</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">&#39;BRCA2&#39;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">'BRCA1'</span><span class="p">)</span> <span class="o">|</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">'BRCA2'</span><span class="p">)</span>
 <span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
 <span class="c1"># NOT</span>
-<span class="n">f</span> <span class="o">=</span> <span class="o">~</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">&#39;BRCA1&#39;</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="o">~</span> <span class="n">Filter</span><span class="p">(</span><span class="n">gene</span><span class="o">=</span><span class="s1">'BRCA1'</span><span class="p">)</span>
 <span class="n">q</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -232,7 +232,7 @@
 </pre></div>
 </div>
 <p>Users can do an exact match on a specific field, for example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gene</span><span class="p">:</span><span class="s2">&quot;BRCA1&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gene</span><span class="p">:</span><span class="s2">"BRCA1"</span>
 </pre></div>
 </div>
 <p>To search for one-or-more terms in a field, users can combine them with <code class="docutils literal notranslate"><span class="pre">OR</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">AND</span></code>:</p>
@@ -296,7 +296,7 @@
 <section id="reserved-characters">
 <h3>Reserved characters<a class="headerlink" href="#reserved-characters" title="Link to this heading">¶</a></h3>
 <p>The following characters are reserved in query strings and must be escaped with a leading backslash when used as part of a query term:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>+ - = &amp;&amp; || &gt; &lt; ! ( ) { } [ ] ^ &quot; ~ * ? : \ /
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>+ - = &amp;&amp; || &gt; &lt; ! ( ) { } [ ] ^ " ~ * ? : \ /
 </pre></div>
 </div>
 <p>For example, to search for the string <code class="docutils literal notranslate"><span class="pre">(1+1)=2</span></code>, the query should be written as <code class="docutils literal notranslate"><span class="pre">\(1\+1\)\=2</span></code>.</p>
@@ -305,28 +305,28 @@
 <section id="advanced-filters">
 <h2>Advanced Filters<a class="headerlink" href="#advanced-filters" title="Link to this heading">¶</a></h2>
 <p>Users can also compose filters in JSON and apply these filters via R, Python, or the EDP UI:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/MEDLINE/2.3.4-2018/MEDLINE-sample&#39;</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/MEDLINE/2.3.4-2018/MEDLINE-sample'</span><span class="p">)</span>
 
-<span class="c1"># Include all abstracts with &quot;diabetes&quot;</span>
+<span class="c1"># Include all abstracts with "diabetes"</span>
 <span class="n">filters</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">[</span><span class="s2">&quot;abstract__contains&quot;</span><span class="p">,</span> <span class="s2">&quot;diabetes&quot;</span><span class="p">]</span>
+    <span class="p">[</span><span class="s2">"abstract__contains"</span><span class="p">,</span> <span class="s2">"diabetes"</span><span class="p">]</span>
 <span class="p">]</span>
 <span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">filters</span><span class="o">=</span><span class="n">filters</span><span class="p">)</span>
 
-<span class="c1"># Exclude all abstracts with &quot;diabetes&quot;</span>
+<span class="c1"># Exclude all abstracts with "diabetes"</span>
 <span class="n">filters</span> <span class="o">=</span> <span class="p">[{</span>
-    <span class="s2">&quot;not&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;abstract__contains&quot;</span><span class="p">,</span> <span class="s2">&quot;diabetes&quot;</span><span class="p">]</span>
+    <span class="s2">"not"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"abstract__contains"</span><span class="p">,</span> <span class="s2">"diabetes"</span><span class="p">]</span>
 <span class="p">}]</span>
 <span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">filters</span><span class="o">=</span><span class="n">filters</span><span class="p">)</span>
 
-<span class="c1"># Find abstracts without &quot;diabetes&quot; from 1977</span>
+<span class="c1"># Find abstracts without "diabetes" from 1977</span>
 <span class="n">filters</span> <span class="o">=</span> <span class="p">[{</span>
-    <span class="s2">&quot;and&quot;</span><span class="p">:</span> <span class="p">[</span>
-        <span class="p">{</span><span class="s2">&quot;not&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;abstract__contains&quot;</span><span class="p">,</span> <span class="s2">&quot;diabetes&quot;</span><span class="p">]},</span>
+    <span class="s2">"and"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"not"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"abstract__contains"</span><span class="p">,</span> <span class="s2">"diabetes"</span><span class="p">]},</span>
         <span class="p">{</span>
-            <span class="s2">&quot;or&quot;</span><span class="p">:</span> <span class="p">[</span>
-                <span class="p">[</span><span class="s2">&quot;date_published__regex&quot;</span><span class="p">,</span> <span class="s2">&quot;*1977*&quot;</span><span class="p">],</span>
-                <span class="p">[</span><span class="s2">&quot;date_created__range&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;1977-01-01&quot;</span><span class="p">,</span> <span class="s2">&quot;1977-12-31&quot;</span><span class="p">]]</span>
+            <span class="s2">"or"</span><span class="p">:</span> <span class="p">[</span>
+                <span class="p">[</span><span class="s2">"date_published__regex"</span><span class="p">,</span> <span class="s2">"*1977*"</span><span class="p">],</span>
+                <span class="p">[</span><span class="s2">"date_created__range"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"1977-01-01"</span><span class="p">,</span> <span class="s2">"1977-12-31"</span><span class="p">]]</span>
             <span class="p">]</span>
         <span class="p">}</span>
     <span class="p">]</span>
@@ -490,7 +490,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

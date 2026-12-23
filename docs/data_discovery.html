@@ -66,10 +66,10 @@
 <span class="n">search</span> <span class="o">=</span> <span class="n">GlobalSearch</span><span class="p">()</span>
 
 <span class="c1"># Searching only for vaults</span>
-<span class="n">vaults</span> <span class="o">=</span> <span class="n">search</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">type__in</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;vault&quot;</span><span class="p">])</span>
+<span class="n">vaults</span> <span class="o">=</span> <span class="n">search</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">type__in</span><span class="o">=</span><span class="p">[</span><span class="s2">"vault"</span><span class="p">])</span>
 
 <span class="c1"># Searching based on date created</span>
-<span class="n">objects</span> <span class="o">=</span> <span class="n">search</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">created_at__range</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;2023-01-01&quot;</span><span class="p">,</span><span class="s2">&quot;2023-12-31&quot;</span><span class="p">])</span>
+<span class="n">objects</span> <span class="o">=</span> <span class="n">search</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">created_at__range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2023-01-01"</span><span class="p">,</span><span class="s2">"2023-12-31"</span><span class="p">])</span>
 </pre></div>
 </div>
 </section>
@@ -79,10 +79,10 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlobalSearch</span>
 
 <span class="c1"># Advanced search (using keyword argument)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">GlobalSearch</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s2">&quot;TCGA&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">GlobalSearch</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s2">"TCGA"</span><span class="p">)</span>
 
 <span class="c1"># Advanced search (using positional argument)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">GlobalSearch</span><span class="p">(</span><span class="s2">&quot;test&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">GlobalSearch</span><span class="p">(</span><span class="s2">"test"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -90,20 +90,20 @@
 <h2>Global Beacon Search<a class="headerlink" href="#global-beacon-search" title="Link to this heading">¶</a></h2>
 <p>Global Beacon Search, which is explained in the <a class="reference external" href="https://quartzbio.github.io/quartzbio-python/metadata_and_global_beacons.html#global-beacons">Global Beacon Search article</a>, can be performed as well with both Python and R clients by using the entities parameter. Please note that Global Beacon Search works only on datasets enabled by Global Beacons. To search for subjects or samples, users should also set the <code class="docutils literal notranslate"><span class="pre">vault_scope</span></code> parameter to “any”.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span> <span class="n">Entity</span> <span class="n">search</span> <span class="n">example</span>
-<span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;gene&quot;</span><span class="p">,</span> <span class="s2">&quot;BRCA2&quot;</span><span class="p">]])</span>
+<span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">"gene"</span><span class="p">,</span> <span class="s2">"BRCA2"</span><span class="p">]])</span>
 
 <span class="c1"># Entity search example</span>
-<span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;variant&quot;</span><span class="p">,</span> <span class="s2">&quot;GRCH38-7-140753336-140753336-T&quot;</span><span class="p">]])</span>
+<span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"GRCH38-7-140753336-140753336-T"</span><span class="p">]])</span>
 
 <span class="c1"># Sample entity search example</span>
-<span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;sample&quot;</span><span class="p">,</span> <span class="s2">&quot;A00001&quot;</span><span class="p">]],</span> <span class="n">vault_scope</span><span class="o">=</span><span class="s1">&#39;any&#39;</span><span class="p">)</span>
+<span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">"sample"</span><span class="p">,</span> <span class="s2">"A00001"</span><span class="p">]],</span> <span class="n">vault_scope</span><span class="o">=</span><span class="s1">'any'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="retrieving-subjects-with-global-search">
 <h2>Retrieving Subjects with Global Search<a class="headerlink" href="#retrieving-subjects-with-global-search" title="Link to this heading">¶</a></h2>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Getting the subjects</span>
-<span class="n">search</span> <span class="o">=</span> <span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;gene&quot;</span><span class="p">,</span><span class="s2">&quot;BRCA2&quot;</span><span class="p">]])</span>
+<span class="n">search</span> <span class="o">=</span> <span class="n">GlobalSearch</span><span class="p">(</span><span class="n">entities</span><span class="o">=</span><span class="p">[[</span><span class="s2">"gene"</span><span class="p">,</span><span class="s2">"BRCA2"</span><span class="p">]])</span>
 <span class="n">search</span><span class="o">.</span><span class="n">subjects</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -198,7 +198,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">
