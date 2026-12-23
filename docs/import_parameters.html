@@ -45,7 +45,7 @@
 <p>In the case where the extension is not recognized, users can manually select a reader using the reader attribute of <a class="reference external" href="https://quartzbio.github.io/quartzbio-python/import_parameters.html#reader-parameters">reader_params</a> by setting the associated reader name as its value:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Force the JSONL reader</span>
 <span class="n">reader_params</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;reader&#39;</span><span class="p">:</span> <span class="s1">&#39;json&#39;</span>
+    <span class="s1">'reader'</span><span class="p">:</span> <span class="s1">'json'</span>
 <span class="p">}</span>
 
 <span class="n">imp</span> <span class="o">=</span> <span class="n">DatasetImport</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
@@ -68,9 +68,9 @@
 <li><p><strong>Each line must be a complete JSON object</strong></p></li>
 </ol>
 <p>Specifically, each line must be a JSON object without any internal line-breaks. For example, here are three records:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">&quot;field&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
-<span class="p">{</span><span class="s2">&quot;field&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="p">{</span><span class="s2">&quot;field&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+<span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
@@ -98,10 +98,10 @@
 <p><strong>Numeric Fields:</strong></p>
 <p>This reader will cast all numeric fields to doubles.</p>
 <p>The following example modifies the default CSV reader to handle a pipe-delimited file with 5 header rows:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Custom reader params for a pipe-delimited &quot;CSV&quot; file with 5 header rows:</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Custom reader params for a pipe-delimited "CSV" file with 5 header rows:</span>
 <span class="n">csv_reader_settings</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;delimiter&#39;</span><span class="p">:</span> <span class="s1">&#39;|&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;skiprows&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+    <span class="s1">'delimiter'</span><span class="p">:</span> <span class="s1">'|'</span><span class="p">,</span>
+    <span class="s1">'skiprows'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
 <span class="p">}</span>
 
 <span class="n">imp</span> <span class="o">=</span> <span class="n">DatasetImport</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
@@ -175,12 +175,12 @@
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;xml&gt;</span>
 <span class="w">    </span><span class="nt">&lt;library&gt;</span>
 <span class="w">        </span><span class="nt">&lt;shelf&gt;</span>
-<span class="w">            </span><span class="nt">&lt;book</span><span class="w"> </span><span class="na">lang=</span><span class="s">&quot;eng&quot;</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;book</span><span class="w"> </span><span class="na">lang=</span><span class="s">"eng"</span><span class="nt">&gt;</span>
 <span class="w">                </span><span class="nt">&lt;title&gt;</span>EDP<span class="w"> </span>Docs,<span class="w"> </span>3rd<span class="w"> </span>Edition<span class="nt">&lt;/title&gt;</span>
 <span class="w">                </span><span class="nt">&lt;publish_date&gt;&lt;/publish_date&gt;</span>
 <span class="w">                </span><span class="nt">&lt;summary&gt;&lt;/summary&gt;</span>
 <span class="w">            </span><span class="nt">&lt;/book&gt;</span>
-<span class="w">            </span><span class="nt">&lt;book</span><span class="w"> </span><span class="na">lang=</span><span class="s">&quot;eng&quot;</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;book</span><span class="w"> </span><span class="na">lang=</span><span class="s">"eng"</span><span class="nt">&gt;</span>
 <span class="w">                </span><span class="nt">&lt;title&gt;&lt;/title&gt;</span>
 <span class="w">                </span><span class="nt">&lt;publish_date&gt;&lt;/publish_date&gt;</span>
 <span class="w">                </span><span class="nt">&lt;summary&gt;&lt;/summary&gt;</span>
@@ -244,7 +244,7 @@
     <span class="n">dataset_id</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
     <span class="n">object_id</span><span class="o">=</span><span class="nb">object</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
     <span class="n">entity_params</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;entity_types&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;gene&#39;</span><span class="p">,</span> <span class="s1">&#39;literature&#39;</span><span class="p">]</span>
+        <span class="s1">'entity_types'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'gene'</span><span class="p">,</span> <span class="s1">'literature'</span><span class="p">]</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
@@ -254,7 +254,7 @@
     <span class="n">dataset_id</span><span class="o">=</span><span class="n">dataset</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
     <span class="n">object_id</span><span class="o">=</span><span class="nb">object</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
     <span class="n">entity_params</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;disable&#39;</span><span class="p">:</span> <span class="kc">True</span>
+        <span class="s1">'disable'</span><span class="p">:</span> <span class="kc">True</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
@@ -431,7 +431,7 @@ For correct work of the API, you need to change <code class="docutils literal no
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

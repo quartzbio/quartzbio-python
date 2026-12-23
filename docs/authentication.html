@@ -47,8 +47,8 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Clear your existing credentials</span>
 <span class="n">quartzbio</span> <span class="n">logout</span>
 
-<span class="c1"># Replace &quot;TOKEN&quot; with the Personal Access Token copied from the EDP web page</span>
-<span class="c1"># Replace &quot;DOMAIN&quot; with your account&#39;s subdomain (i.e. your company name)</span>
+<span class="c1"># Replace "TOKEN" with the Personal Access Token copied from the EDP web page</span>
+<span class="c1"># Replace "DOMAIN" with your account's subdomain (i.e. your company name)</span>
 <span class="n">quartzbio</span> <span class="n">login</span> <span class="o">--</span><span class="n">access</span><span class="o">-</span><span class="n">token</span> <span class="n">TOKEN</span> <span class="o">--</span><span class="n">api</span><span class="o">-</span><span class="n">host</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">DOMAIN</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">edp</span><span class="o">.</span><span class="n">aws</span><span class="o">.</span><span class="n">quartz</span><span class="o">.</span><span class="n">bio</span>
 </pre></div>
 </div>
@@ -69,7 +69,7 @@
 </pre></div>
 </div>
 <p>In your scripts, if you use the <code class="docutils literal notranslate"><span class="pre">quartzbio.login()</span></code> function, modify it to be:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">quartzbio</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">api_host</span><span class="o">=</span><span class="s2">&quot;https://domain.api.quartzbio.com&quot;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">quartzbio</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">api_host</span><span class="o">=</span><span class="s2">"https://domain.api.quartzbio.com"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Please once again note that there should be no trailing slash in the host URL.</p>
@@ -79,7 +79,7 @@
 <h2>Testing Credentials<a class="headerlink" href="#testing-credentials" title="Link to this heading">¶</a></h2>
 <p>There are a few ways to test credentials. If using the Python client, users can directly run the quartzbio whoami command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ quartzbio whoami
-# You are logged-in to the &quot;***&quot; domain as ****@****.com with role member.
+# You are logged-in to the "***" domain as ****@****.com with role member.
 </pre></div>
 </div>
 <p>A successful authentication will return a statement of the form shown in the commented line.</p>
@@ -181,7 +181,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

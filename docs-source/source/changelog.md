@@ -1,5 +1,11 @@
 # Changelog
 
+<!-- Code generated or updated by AI -->
+## 1.6.1
+
+- Error messages now point to the support inbox help@quartz.bio instead of the
+  outdated support@quartzbio.com (EDPOPS-1669).
+
 ## 1.6.0
 
 - Improved reliability of large file uploads by automatically retrying failed completion steps, reducing the chance of upload errors requiring manual intervention.                                                                                                                   

@@ -5,8 +5,9 @@ QuartzBio Python Client
 
 This is the Python client & library for the QuartzBio API.
 
-Have questions or comments? email us at: support@quartzbio.com
+Have questions or comments? email us at: help@quartz.bio
 """
+# Code generated or updated by AI
 
 
 __docformat__ = "restructuredtext"
@@ -77,6 +78,7 @@ def _init_logging():
     try:
         base_logger.addHandler(_logging.NullHandler())
     except:
+
         class NullHandler(_logging.Handler):
             def emit(self, record):
                 pass
@@ -169,7 +171,11 @@ def login(
 
     if api_host or token or debug:
         client.set_credentials(
-            api_host, token, token_type=token_type, raise_on_missing=not debug, debug=debug
+            api_host,
+            token,
+            token_type=token_type,
+            raise_on_missing=not debug,
+            debug=debug,
         )
 
     client.set_user_agent(name=name, version=version)

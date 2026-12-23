@@ -33,8 +33,83 @@
 
           <div class="body" role="main">
             
-  <section id="quartzbio-contrib-dash-quartzbio-auth-module">
-<h1>quartzbio.contrib.dash.quartzbio_auth module<a class="headerlink" href="#quartzbio-contrib-dash-quartzbio-auth-module" title="Link to this heading">¶</a></h1>
+  <section id="module-quartzbio.contrib.dash.quartzbio_auth">
+<span id="quartzbio-contrib-dash-quartzbio-auth-module"></span><h1>quartzbio.contrib.dash.quartzbio_auth module<a class="headerlink" href="#module-quartzbio.contrib.dash.quartzbio_auth" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.quartzbio_auth.</span></span><span class="sig-name descname"><span class="pre">QuartzBioAuth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Auth</span></code></p>
+<p>Handles OAuth2 flows with the QuartzBio API.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.AUTH_COOKIE_NAME">
+<span class="sig-name descname"><span class="pre">AUTH_COOKIE_NAME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dash_quartzbio_auth'</span></em><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.AUTH_COOKIE_NAME" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.DEFAULT_GRANT_TYPE">
+<span class="sig-name descname"><span class="pre">DEFAULT_GRANT_TYPE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'authorization_code'</span></em><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.DEFAULT_GRANT_TYPE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.DEFAULT_TOKEN_COOKIE_MAX_AGE">
+<span class="sig-name descname"><span class="pre">DEFAULT_TOKEN_COOKIE_MAX_AGE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">604800</span></em><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.DEFAULT_TOKEN_COOKIE_MAX_AGE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.OAUTH2_REVOKE_TOKEN_PATH">
+<span class="sig-name descname"><span class="pre">OAUTH2_REVOKE_TOKEN_PATH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'/v1/oauth2/revoke_token'</span></em><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.OAUTH2_REVOKE_TOKEN_PATH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.OAUTH2_TOKEN_PATH">
+<span class="sig-name descname"><span class="pre">OAUTH2_TOKEN_PATH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'/v1/oauth2/token'</span></em><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.OAUTH2_TOKEN_PATH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.TOKEN_COOKIE_NAME">
+<span class="sig-name descname"><span class="pre">TOKEN_COOKIE_NAME</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'quartzbio_oauth_token'</span></em><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.TOKEN_COOKIE_NAME" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.auth_wrapper">
+<span class="sig-name descname"><span class="pre">auth_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.auth_wrapper" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.check_view_access">
+<span class="sig-name descname"><span class="pre">check_view_access</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">oauth_token</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.check_view_access" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.html">
+<span class="sig-name descname"><span class="pre">html</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">script</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.html" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.is_authorized">
+<span class="sig-name descname"><span class="pre">is_authorized</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.is_authorized" title="Link to this definition">¶</a></dt>
+<dd><p>Check if the user is authorized by looking for a valid token cookie.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.login_api">
+<span class="sig-name descname"><span class="pre">login_api</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.login_api" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.login_request">
+<span class="sig-name descname"><span class="pre">login_request</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.login_request" title="Link to this definition">¶</a></dt>
+<dd><p>Return the login page HTML.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.logout">
+<span class="sig-name descname"><span class="pre">logout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.quartzbio_auth.QuartzBioAuth.logout" title="Link to this definition">¶</a></dt>
+<dd><p>Revoke the token and remove the cookie.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 
 
@@ -121,7 +196,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

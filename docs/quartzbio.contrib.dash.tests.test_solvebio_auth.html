@@ -33,8 +33,71 @@
 
           <div class="body" role="main">
             
-  <section id="quartzbio-contrib-dash-tests-test-solvebio-auth-module">
-<h1>quartzbio.contrib.dash.tests.test_solvebio_auth module<a class="headerlink" href="#quartzbio-contrib-dash-tests-test-solvebio-auth-module" title="Link to this heading">¶</a></h1>
+  <section id="module-quartzbio.contrib.dash.tests.test_solvebio_auth">
+<span id="quartzbio-contrib-dash-tests-test-solvebio-auth-module"></span><h1>quartzbio.contrib.dash.tests.test_solvebio_auth module<a class="headerlink" href="#module-quartzbio.contrib.dash.tests.test_solvebio_auth" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.LoginFlow">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.test_solvebio_auth.</span></span><span class="sig-name descname"><span class="pre">LoginFlow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.LoginFlow" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.LoginFlow.login_success">
+<span class="sig-name descname"><span class="pre">login_success</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.LoginFlow.login_success" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.test_solvebio_auth.</span></span><span class="sig-name descname"><span class="pre">ProtectedViewsTest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.check_endpoints">
+<span class="sig-name descname"><span class="pre">check_endpoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">auth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oauth_token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cookies</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">all_200</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.check_endpoints" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.setUp" title="Link to this definition">¶</a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_403_on_protected_endpoints_without_cookie">
+<span class="sig-name descname"><span class="pre">test_403_on_protected_endpoints_without_cookie</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_403_on_protected_endpoints_without_cookie" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_auth_cookie_caches_calls_to_quartzbio">
+<span class="sig-name descname"><span class="pre">test_auth_cookie_caches_calls_to_quartzbio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_auth_cookie_caches_calls_to_quartzbio" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_protected_endpoints_with_auth_cookie">
+<span class="sig-name descname"><span class="pre">test_protected_endpoints_with_auth_cookie</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_protected_endpoints_with_auth_cookie" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_protecting_all_views">
+<span class="sig-name descname"><span class="pre">test_protecting_all_views</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_protecting_all_views" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_unauthenticated_view">
+<span class="sig-name descname"><span class="pre">test_unauthenticated_view</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.ProtectedViewsTest.test_unauthenticated_view" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.create_apps">
+<span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.test_solvebio_auth.</span></span><span class="sig-name descname"><span class="pre">create_apps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.create_apps" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.test_solvebio_auth.get_cookie">
+<span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.test_solvebio_auth.</span></span><span class="sig-name descname"><span class="pre">get_cookie</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cookie_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.test_solvebio_auth.get_cookie" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 </section>
 
 
@@ -121,7 +184,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

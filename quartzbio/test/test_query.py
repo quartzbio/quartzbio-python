@@ -1,4 +1,3 @@
-
 import unittest
 
 from quartzbio.query import Filter
@@ -328,7 +327,8 @@ class BaseQueryTest(QuartzBioTestCase):
         )
         self.assertEqual(query.count(), 1)
         for record in query:
-            assert "@quartzbio.com" in record["user"]
+            # Code generated or updated by AI
+            assert "@quartz.bio" in record["user"]
 
     def test_join(self):
         query_a = self.dataset2.query(fields=["gene"], limit=1).filter(gene="MAN2B1")

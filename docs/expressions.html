@@ -52,17 +52,17 @@
 <span class="c1"># output: 7</span>
 
 <span class="c1"># String expression</span>
-<span class="s2">&quot;hello&quot;</span> <span class="o">+</span> <span class="s2">&quot; world&quot;</span>
-<span class="c1"># output: &quot;hello world&quot;</span>
+<span class="s2">"hello"</span> <span class="o">+</span> <span class="s2">" world"</span>
+<span class="c1"># output: "hello world"</span>
 </pre></div>
 </div>
 <section id="context-variables">
 <h3>Context Variables<a class="headerlink" href="#context-variables" title="Link to this heading">¶</a></h3>
 <p>Depending on when an expression is evaluated, it may also include <code class="docutils literal notranslate"><span class="pre">&quot;context</span> <span class="pre">variables&quot;</span></code>. These are variables available to the expression interpreter at run-time (similar to the library of available functions).</p>
 <p>For example, expressions can reference context values provided during evaluation or annotation, such as record:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># String expression with context: {&quot;record&quot;: {&quot;a&quot;: &quot;hello&quot;}}</span>
-<span class="n">record</span><span class="p">[</span><span class="s2">&quot;a&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot; world&quot;</span>
-<span class="c1"># output: &quot;hello world&quot;</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="c1"># String expression with context: {"record": {"a": "hello"}}</span>
+<span class="n">record</span><span class="p">[</span><span class="s2">"a"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" world"</span>
+<span class="c1"># output: "hello world"</span>
 </pre></div>
 </div>
 <p>The following context variables may be referenced:</p>
@@ -75,28 +75,28 @@
 </ul>
 <p>The following example shows how these variables can be used during annotation (i.e. when importing or migrating datasets), along with a built-in expression function such as “split”:</p>
 <p>If the current record is:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;hello&quot;</span><span class="p">}</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"hello"</span><span class="p">}</span>
 </pre></div>
 </div>
 <p>The following fields have valid expressions:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="c1"># Replace the value of `message` with &quot;hello world&quot;</span>
-    <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;expression&quot;</span><span class="p">:</span> <span class="s1">&#39;value + &quot;world&quot;&#39;</span><span class="p">,</span>
-        <span class="s2">&quot;ordering&quot;</span><span class="p">:</span> <span class="mi">0</span>
+    <span class="c1"># Replace the value of `message` with "hello world"</span>
+    <span class="s2">"message"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"expression"</span><span class="p">:</span> <span class="s1">'value + "world"'</span><span class="p">,</span>
+        <span class="s2">"ordering"</span><span class="p">:</span> <span class="mi">0</span>
     <span class="p">}</span>
 
-    <span class="c1"># Create a new field containing [&quot;hello&quot;, &quot;world&quot;] using the split function</span>
-    <span class="s2">&quot;split_message&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;expression&quot;</span><span class="p">:</span> <span class="s1">&#39;record.message.split()&#39;</span><span class="p">,</span>
-        <span class="s2">&quot;ordering&quot;</span><span class="p">:</span> <span class="mi">1</span>
-        <span class="s2">&quot;is_list&quot;</span><span class="p">:</span> <span class="kc">True</span>
+    <span class="c1"># Create a new field containing ["hello", "world"] using the split function</span>
+    <span class="s2">"split_message"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"expression"</span><span class="p">:</span> <span class="s1">'record.message.split()'</span><span class="p">,</span>
+        <span class="s2">"ordering"</span><span class="p">:</span> <span class="mi">1</span>
+        <span class="s2">"is_list"</span><span class="p">:</span> <span class="kc">True</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>The output would be:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;hello world&quot;</span><span class="p">,</span> <span class="s2">&quot;split_message&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;hello&quot;</span><span class="p">,</span> <span class="s2">&quot;world&quot;</span><span class="p">]}</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"hello world"</span><span class="p">,</span> <span class="s2">"split_message"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"hello"</span><span class="p">,</span> <span class="s2">"world"</span><span class="p">]}</span>
 </pre></div>
 </div>
 <p>As well as split, users can also use several other built-in Python functions such as <code class="docutils literal notranslate"><span class="pre">len</span></code>, <code class="docutils literal notranslate"><span class="pre">min</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, <code class="docutils literal notranslate"><span class="pre">round</span></code>, <code class="docutils literal notranslate"><span class="pre">range</span></code>, and a wide range of EDP-specific functions to perform analysis on datasets. In addition, users can wrap functions in other functions, and iterate through lists. This makes it possible to construct advanced expressions that pull and manipulate data from one or more datasets:</p>
@@ -105,7 +105,7 @@
 <span class="c1"># output: 4950</span>
 
 <span class="c1"># Numeric expression using a built-in EDP function</span>
-<span class="n">dataset_field_stats</span><span class="p">(</span><span class="s2">&quot;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37&quot;</span><span class="p">,</span> <span class="s2">&quot;info.ORIGIN&quot;</span><span class="p">)[</span><span class="s2">&quot;avg&quot;</span><span class="p">]</span>
+<span class="n">dataset_field_stats</span><span class="p">(</span><span class="s2">"quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH37"</span><span class="p">,</span> <span class="s2">"info.ORIGIN"</span><span class="p">)[</span><span class="s2">"avg"</span><span class="p">]</span>
 <span class="c1"># output: 0.883874789018</span>
 </pre></div>
 </div>
@@ -273,15 +273,15 @@
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Expression</span>
 
 <span class="c1"># Static expression</span>
-<span class="n">expr</span> <span class="o">=</span> <span class="n">Expression</span><span class="p">(</span><span class="s1">&#39;&quot;hello&quot; + &quot; &quot; + &quot;world&quot;&#39;</span><span class="p">)</span>
-<span class="n">expr</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">data_type</span><span class="o">=</span><span class="s1">&#39;string&#39;</span><span class="p">,</span> <span class="n">is_list</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="c1"># Response: &#39;hello world&#39;</span>
+<span class="n">expr</span> <span class="o">=</span> <span class="n">Expression</span><span class="p">(</span><span class="s1">'"hello" + " " + "world"'</span><span class="p">)</span>
+<span class="n">expr</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">data_type</span><span class="o">=</span><span class="s1">'string'</span><span class="p">,</span> <span class="n">is_list</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># Response: 'hello world'</span>
 
-<span class="c1"># Expression with a context variable &quot;my_field&quot;</span>
-<span class="n">expr</span> <span class="o">=</span> <span class="n">Expression</span><span class="p">(</span><span class="s1">&#39;&quot;hello&quot; + &quot; &quot; + my_field&#39;</span><span class="p">)</span>
-<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;my_field&#39;</span><span class="p">:</span> <span class="s1">&#39;world&#39;</span><span class="p">}</span>
-<span class="n">expr</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s1">&#39;string&#39;</span><span class="p">,</span> <span class="n">is_list</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="c1"># Response: &#39;hello world&#39;</span>
+<span class="c1"># Expression with a context variable "my_field"</span>
+<span class="n">expr</span> <span class="o">=</span> <span class="n">Expression</span><span class="p">(</span><span class="s1">'"hello" + " " + my_field'</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'my_field'</span><span class="p">:</span> <span class="s1">'world'</span><span class="p">}</span>
+<span class="n">expr</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="s1">'string'</span><span class="p">,</span> <span class="n">is_list</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="c1"># Response: 'hello world'</span>
 </pre></div>
 </div>
 </section>
@@ -293,43 +293,43 @@
 
 <span class="c1"># Define a set of records</span>
 <span class="n">records</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">{</span><span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="s1">&#39;BRCA1&#39;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="s1">&#39;BRCA2&#39;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="s1">&#39;BRAF&#39;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="s1">&#39;TTN&#39;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s1">&#39;gene&#39;</span><span class="p">:</span> <span class="s1">&#39;TP53&#39;</span><span class="p">}</span>
+    <span class="p">{</span><span class="s1">'gene'</span><span class="p">:</span> <span class="s1">'BRCA1'</span><span class="p">},</span>
+    <span class="p">{</span><span class="s1">'gene'</span><span class="p">:</span> <span class="s1">'BRCA2'</span><span class="p">},</span>
+    <span class="p">{</span><span class="s1">'gene'</span><span class="p">:</span> <span class="s1">'BRAF'</span><span class="p">},</span>
+    <span class="p">{</span><span class="s1">'gene'</span><span class="p">:</span> <span class="s1">'TTN'</span><span class="p">},</span>
+    <span class="p">{</span><span class="s1">'gene'</span><span class="p">:</span> <span class="s1">'TP53'</span><span class="p">}</span>
 <span class="p">]</span>
 
 <span class="c1"># Define the fields to annotate</span>
 <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span>
         <span class="c1"># How many times is the gene in ClinVar?</span>
-        <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;clinvar_count&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;data_type&#39;</span><span class="p">:</span> <span class="s1">&#39;integer&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;expression&#39;</span><span class="p">:</span> <span class="s2">&quot;&quot;&quot;</span>
+        <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'clinvar_count'</span><span class="p">,</span>
+        <span class="s1">'data_type'</span><span class="p">:</span> <span class="s1">'integer'</span><span class="p">,</span>
+        <span class="s1">'expression'</span><span class="p">:</span> <span class="s2">"""</span>
 <span class="s2">            dataset_count(</span>
-<span class="s2">                &quot;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH38&quot;,</span>
-<span class="s2">                entities=[(&quot;gene&quot;, record.gene)]</span>
+<span class="s2">                "quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH38",</span>
+<span class="s2">                entities=[("gene", record.gene)]</span>
 <span class="s2">            )</span>
-<span class="s2">        &quot;&quot;&quot;</span>
+<span class="s2">        """</span>
     <span class="p">},</span>
     <span class="p">{</span>
         <span class="c1"># What chromosome is the gene on?</span>
-        <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;chromosome&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;data_type&#39;</span><span class="p">:</span> <span class="s1">&#39;string&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;expression&#39;</span><span class="p">:</span> <span class="s2">&quot;&quot;&quot;</span>
+        <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'chromosome'</span><span class="p">,</span>
+        <span class="s1">'data_type'</span><span class="p">:</span> <span class="s1">'string'</span><span class="p">,</span>
+        <span class="s1">'expression'</span><span class="p">:</span> <span class="s2">"""</span>
 <span class="s2">            dataset_query(</span>
-<span class="s2">                &quot;quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH38&quot;,</span>
-<span class="s2">                entities=[(&quot;gene&quot;, record.gene)],</span>
-<span class="s2">                filters=[(&quot;variant&quot;, &quot;gene&quot;)]</span>
-<span class="s2">            )[0][&quot;genomic_coordinates&quot;][&quot;chromosome&quot;]</span>
-<span class="s2">        &quot;&quot;&quot;</span>
+<span class="s2">                "quartzbio:Public:/ClinVar/5.2.0-20210110/Variants-GRCH38",</span>
+<span class="s2">                entities=[("gene", record.gene)],</span>
+<span class="s2">                filters=[("variant", "gene")]</span>
+<span class="s2">            )[0]["genomic_coordinates"]["chromosome"]</span>
+<span class="s2">        """</span>
     <span class="p">},</span>
     <span class="p">{</span>
         <span class="c1"># Set the current date and time.</span>
-        <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;date_evaluated&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;data_type&#39;</span><span class="p">:</span> <span class="s1">&#39;date&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;expression&#39;</span><span class="p">:</span> <span class="s1">&#39;now()&#39;</span>
+        <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'date_evaluated'</span><span class="p">,</span>
+        <span class="s1">'data_type'</span><span class="p">:</span> <span class="s1">'date'</span><span class="p">,</span>
+        <span class="s1">'expression'</span><span class="p">:</span> <span class="s1">'now()'</span>
     <span class="p">}</span>
 <span class="p">]</span>
 
@@ -338,12 +338,12 @@
     <span class="nb">print</span> <span class="p">(</span><span class="n">r</span><span class="p">)</span>
 <span class="c1"># Response:</span>
 <span class="c1"># {</span>
-<span class="c1">#   &#39;results&#39;: [</span>
+<span class="c1">#   'results': [</span>
 <span class="c1">#       {</span>
-<span class="c1">#           &#39;chromosome&#39;: &#39;17&#39;,</span>
-<span class="c1">#           &#39;clinvar_count&#39;: 4692,</span>
-<span class="c1">#           &#39;date_evaluated&#39;: &#39;2017-03-29T15:32:02&#39;,</span>
-<span class="c1">#           &#39;gene&#39;: &#39;BRCA1&#39;</span>
+<span class="c1">#           'chromosome': '17',</span>
+<span class="c1">#           'clinvar_count': 4692,</span>
+<span class="c1">#           'date_evaluated': '2017-03-29T15:32:02',</span>
+<span class="c1">#           'gene': 'BRCA1'</span>
 <span class="c1">#       },</span>
 <span class="c1">#       ...</span>
 <span class="c1">#   ]</span>
@@ -566,7 +566,7 @@ For correct work of the API, you need to change <code class="docutils literal no
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

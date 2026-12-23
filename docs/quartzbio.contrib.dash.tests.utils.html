@@ -33,8 +33,64 @@
 
           <div class="body" role="main">
             
-  <section id="quartzbio-contrib-dash-tests-utils-module">
-<h1>quartzbio.contrib.dash.tests.utils module<a class="headerlink" href="#quartzbio-contrib-dash-tests-utils-module" title="Link to this heading">¶</a></h1>
+  <section id="module-quartzbio.contrib.dash.tests.utils">
+<span id="quartzbio-contrib-dash-tests-utils-module"></span><h1>quartzbio.contrib.dash.tests.utils module<a class="headerlink" href="#module-quartzbio.contrib.dash.tests.utils" title="Link to this heading">¶</a></h1>
+<dl class="py exception">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.utils.WaitForTimeout">
+<em class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.utils.</span></span><span class="sig-name descname"><span class="pre">WaitForTimeout</span></span><a class="headerlink" href="#quartzbio.contrib.dash.tests.utils.WaitForTimeout" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+<p>This should only be raised inside the <cite>wait_for</cite> function.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.utils.clean_history">
+<span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.utils.</span></span><span class="sig-name descname"><span class="pre">clean_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">driver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">domains</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.utils.clean_history" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.utils.invincible">
+<span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.utils.</span></span><span class="sig-name descname"><span class="pre">invincible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.utils.invincible" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.utils.switch_windows">
+<span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.utils.</span></span><span class="sig-name descname"><span class="pre">switch_windows</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">driver</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.utils.switch_windows" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quartzbio.contrib.dash.tests.utils.wait_for">
+<span class="sig-prename descclassname"><span class="pre">quartzbio.contrib.dash.tests.utils.</span></span><span class="sig-name descname"><span class="pre">wait_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition_function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_message=&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quartzbio.contrib.dash.tests.utils.wait_for" title="Link to this definition">¶</a></dt>
+<dd><p>Waits for condition_function to return True or raises WaitForTimeout.
+:param (function) condition_function: Should return True on success.
+:param args: Optional args to pass to condition_function.
+:param kwargs: Optional kwargs to pass to condition_function.</p>
+<blockquote>
+<div><p>if <cite>timeout</cite> is in kwargs, it will be used to override TIMEOUT</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p>WaitForTimeout If condition_function doesn’t return True in time.</p>
+</dd>
+</dl>
+<dl>
+<dt>Usage:</dt><dd><dl class="simple">
+<dt>def get_element(selector):</dt><dd><p># some code to get some element or return a <cite>False</cite>-y value.</p>
+</dd>
+</dl>
+<p>selector = ‘.js-plotly-plot’
+try:</p>
+<blockquote>
+<div><p>wait_for(get_element, selector)</p>
+</div></blockquote>
+<dl class="simple">
+<dt>except WaitForTimeout:</dt><dd><p>self.fail(‘element never appeared…’)</p>
+</dd>
+</dl>
+<p>plot = get_element(selector)  # we know it exists.</p>
+</dd>
+</dl>
+</dd></dl>
+
 </section>
 
 
@@ -121,7 +177,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

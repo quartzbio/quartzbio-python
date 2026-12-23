@@ -42,13 +42,13 @@
 <h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h2>
 <p>To get started, developers should ensure they have the latest EDP R package and install the <code class="docutils literal notranslate"><span class="pre">shiny</span></code> R package, and can also opt to install the <code class="docutils literal notranslate"><span class="pre">shinyjs</span></code> R package.</p>
 <div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install the EDP R package</span>
-<span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;solvebio&quot;</span><span class="p">)</span>
+<span class="nf">install.packages</span><span class="p">(</span><span class="s">"solvebio"</span><span class="p">)</span>
 
 <span class="c1"># Install Shiny</span>
-<span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;shiny&quot;</span><span class="p">)</span>
+<span class="nf">install.packages</span><span class="p">(</span><span class="s">"shiny"</span><span class="p">)</span>
 
 <span class="c1"># Install ShinyJS (optional, for token cookie storage)</span>
-<span class="nf">install.packages</span><span class="p">(</span><span class="s">&quot;shinyjs&quot;</span><span class="p">)</span>
+<span class="nf">install.packages</span><span class="p">(</span><span class="s">"shinyjs"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The user should authenticate their R session using their QuartzBio credentials, and can then start using the EDP R package to create apps. Each time a user creates a new app, a unique client ID is generated. Users should make sure to save their client IDs to a safe place after creation. Users can always contact EDP Support to retrieve a list of their apps (with their client IDs) in the future.</p>
@@ -57,18 +57,18 @@
 
 <span class="c1"># The redirect URL (protocol, host, and port) must exactly match</span>
 <span class="c1"># the local development URL.</span>
-<span class="n">redirect_uris</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;http://127.0.0.1:3838/&quot;</span>
+<span class="n">redirect_uris</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"http://127.0.0.1:3838/"</span>
 
 <span class="c1">#EDP supports wildcard URIs. If a hosted app has a dynamic value in the URL, such as:</span>
-<span class="s">&quot;https://my-app.my-dash-apps.net/notebookSession/123456/_oauth-redirect&quot;</span>
+<span class="s">"https://my-app.my-dash-apps.net/notebookSession/123456/_oauth-redirect"</span>
 <span class="c1">#here `123456` is a session ID that changes for each session, then the redirect URI can be provided as:</span>
-<span class="s">&quot;https://my-app.my-dash-apps.net/notebookSession/*/_oauth-redirect&quot;</span>
+<span class="s">"https://my-app.my-dash-apps.net/notebookSession/*/_oauth-redirect"</span>
 
 <span class="c1"># Creates the app (only once per application)</span>
 <span class="c1"># using the standard Shiny OAuth2 redirect URL:</span>
-<span class="n">my_app</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Application.create</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;My Shiny App&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">redirect_uris</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">redirect_uris</span><span class="p">)</span>
+<span class="n">my_app</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Application.create</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"My Shiny App"</span><span class="p">,</span><span class="w"> </span><span class="n">redirect_uris</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">redirect_uris</span><span class="p">)</span>
 
-<span class="c1"># Prints the app&#39;s client ID:</span>
+<span class="c1"># Prints the app's client ID:</span>
 <span class="nf">cat</span><span class="p">(</span><span class="n">my_app</span><span class="o">$</span><span class="n">client_id</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -87,33 +87,33 @@
 
 <span class="n">server</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="n">output</span><span class="p">,</span><span class="w"> </span><span class="n">session</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">output</span><span class="o">$</span><span class="n">current_user</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">renderText</span><span class="p">({</span>
-<span class="w">        </span><span class="c1"># To use the current user&#39;s EDP credentials,</span>
+<span class="w">        </span><span class="c1"># To use the current user's EDP credentials,</span>
 <span class="w">        </span><span class="c1"># retrieve the `env` from the session:</span>
 <span class="w">        </span><span class="n">env</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">session</span><span class="o">$</span><span class="n">userData</span><span class="o">$</span><span class="n">solvebio_env</span>
 
 <span class="w">        </span><span class="c1"># Pass the env to any EDP R function:</span>
 <span class="w">        </span><span class="n">user</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">User.retrieve</span><span class="p">(</span><span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">)</span>
-<span class="w">        </span><span class="nf">paste</span><span class="p">(</span><span class="s">&quot;Logged-in as: &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="o">$</span><span class="n">full_name</span><span class="p">)</span>
+<span class="w">        </span><span class="nf">paste</span><span class="p">(</span><span class="s">"Logged-in as: "</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="o">$</span><span class="n">full_name</span><span class="p">)</span>
 <span class="w">    </span><span class="p">})</span>
 <span class="p">}</span>
 
 <span class="n">ui</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fluidPage</span><span class="p">(</span>
 <span class="w">        </span><span class="c1"># Optional code for token cookie support</span>
 <span class="w">        </span><span class="n">shiny</span><span class="o">::</span><span class="n">tags</span><span class="o">$</span><span class="nf">head</span><span class="p">(</span>
-<span class="w">            </span><span class="n">shiny</span><span class="o">::</span><span class="n">tags</span><span class="o">$</span><span class="nf">script</span><span class="p">(</span><span class="n">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.0/js.cookie.js&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="n">shiny</span><span class="o">::</span><span class="n">tags</span><span class="o">$</span><span class="nf">script</span><span class="p">(</span><span class="n">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.0/js.cookie.js"</span><span class="p">)</span>
 <span class="w">        </span><span class="p">),</span>
 <span class="w">        </span><span class="nf">useShinyjs</span><span class="p">(),</span>
 <span class="w">        </span><span class="nf">extendShinyjs</span><span class="p">(</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">solvebio</span><span class="o">::</span><span class="nf">protectedServerJS</span><span class="p">(),</span>
-<span class="w">            </span><span class="n">functions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;enableCookieAuth&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;getCookie&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;setCookie&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;rmCookie&quot;</span><span class="p">)),</span>
+<span class="w">            </span><span class="n">functions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"enableCookieAuth"</span><span class="p">,</span><span class="w"> </span><span class="s">"getCookie"</span><span class="p">,</span><span class="w"> </span><span class="s">"setCookie"</span><span class="p">,</span><span class="w"> </span><span class="s">"rmCookie"</span><span class="p">)),</span>
 
 <span class="w">        </span><span class="c1"># UI code:</span>
-<span class="w">        </span><span class="nf">titlePanel</span><span class="p">(</span><span class="s">&quot;Welcome to your EDP Shiny app!&quot;</span><span class="p">),</span>
-<span class="w">        </span><span class="nf">mainPanel</span><span class="p">(</span><span class="nf">textOutput</span><span class="p">(</span><span class="s">&quot;current_user&quot;</span><span class="p">))</span>
+<span class="w">        </span><span class="nf">titlePanel</span><span class="p">(</span><span class="s">"Welcome to your EDP Shiny app!"</span><span class="p">),</span>
+<span class="w">        </span><span class="nf">mainPanel</span><span class="p">(</span><span class="nf">textOutput</span><span class="p">(</span><span class="s">"current_user"</span><span class="p">))</span>
 <span class="p">)</span>
 
 <span class="c1"># Wraps the base server and returns a new protected server function</span>
 <span class="c1"># Setting client_secret is optional but will encrypt OAuth2 tokens in browser cookies</span>
-<span class="n">protected_server</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">solvebio</span><span class="o">::</span><span class="nf">protectedServer</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">client_id</span><span class="o">=</span><span class="s">&quot;YOUR CLIENT ID&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">client_secret</span><span class="o">=</span><span class="kc">NULL</span><span class="p">)</span>
+<span class="n">protected_server</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">solvebio</span><span class="o">::</span><span class="nf">protectedServer</span><span class="p">(</span><span class="n">server</span><span class="p">,</span><span class="w"> </span><span class="n">client_id</span><span class="o">=</span><span class="s">"YOUR CLIENT ID"</span><span class="p">,</span><span class="w"> </span><span class="n">client_secret</span><span class="o">=</span><span class="kc">NULL</span><span class="p">)</span>
 
 <span class="c1"># On the last line of the file, declares the Shiny app with the protected_server</span>
 <span class="nf">shinyApp</span><span class="p">(</span><span class="n">ui</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ui</span><span class="p">,</span><span class="w"> </span><span class="n">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">protected_server</span><span class="p">)</span>
@@ -126,10 +126,10 @@
 <div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">solvebio</span><span class="p">)</span>
 
 <span class="c1"># Retrieves app (the first that matches the name, owned by the current user)</span>
-<span class="n">my_app</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Application.all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s">&#39;My Shiny App&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="o">=</span><span class="nf">User.retrieve</span><span class="p">()</span><span class="o">$</span><span class="n">id</span><span class="p">)</span><span class="o">$</span><span class="n">data</span>
+<span class="n">my_app</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Application.all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s">'My Shiny App'</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="o">=</span><span class="nf">User.retrieve</span><span class="p">()</span><span class="o">$</span><span class="n">id</span><span class="p">)</span><span class="o">$</span><span class="n">data</span>
 
-<span class="c1"># Adds the &#39;write&#39; scope and set the production redirect URI.</span>
-<span class="nf">Application.update</span><span class="p">(</span><span class="n">my_app</span><span class="o">$</span><span class="n">client_id</span><span class="p">,</span><span class="w"> </span><span class="n">scopes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;read write&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">redirect_uris</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;https://my-app.my-dash-apps.net/_oauth-redirect&quot;</span><span class="p">)</span>
+<span class="c1"># Adds the 'write' scope and set the production redirect URI.</span>
+<span class="nf">Application.update</span><span class="p">(</span><span class="n">my_app</span><span class="o">$</span><span class="n">client_id</span><span class="p">,</span><span class="w"> </span><span class="n">scopes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"read write"</span><span class="p">,</span><span class="w"> </span><span class="n">redirect_uris</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://my-app.my-dash-apps.net/_oauth-redirect"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -139,7 +139,7 @@
 <div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">solvebio</span><span class="p">)</span>
 
 <span class="c1"># Retrieves app (the first that matches the name, owned by the current user)</span>
-<span class="n">my_app</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Application.all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s">&#39;My Shiny App&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="o">=</span><span class="nf">User.retrieve</span><span class="p">()</span><span class="o">$</span><span class="n">id</span><span class="p">)</span><span class="o">$</span><span class="n">data</span>
+<span class="n">my_app</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">Application.all</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s">'My Shiny App'</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="o">=</span><span class="nf">User.retrieve</span><span class="p">()</span><span class="o">$</span><span class="n">id</span><span class="p">)</span><span class="o">$</span><span class="n">data</span>
 
 <span class="c1"># Deletes the app</span>
 <span class="nf">Application.delete</span><span class="p">(</span><span class="n">my_app</span><span class="o">$</span><span class="n">client_id</span><span class="p">)</span>
@@ -171,7 +171,7 @@
 </pre></div>
 </div>
 <p>To run the app locally, the user can run the code through RStudio or run the following command in their shell:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">R</span> <span class="o">-</span><span class="n">e</span> <span class="s2">&quot;shiny::runApp(port=3838)&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">R</span> <span class="o">-</span><span class="n">e</span> <span class="s2">"shiny::runApp(port=3838)"</span>
 </pre></div>
 </div>
 <p>After running the command, the user can open <a class="reference external" href="http://127.0.0.1:3838">http://127.0.0.1:3838</a> in their web browser to open the app.</p>
@@ -201,10 +201,10 @@
 </pre></div>
 </div>
 <p>Once their app is created, the user should set up the following environment variables:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sets EDP app&#39;s client ID</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sets EDP app's client ID</span>
 <span class="n">heroku</span> <span class="n">config</span><span class="p">:</span><span class="nb">set</span> <span class="n">CLIENT_ID</span><span class="o">=&lt;</span><span class="n">your</span> <span class="n">client</span> <span class="nb">id</span><span class="o">&gt;</span>
 
-<span class="c1"># Sets app&#39;s public URL (e.g. `https://&lt;APP NAME&gt;.herokuapp.com`)</span>
+<span class="c1"># Sets app's public URL (e.g. `https://&lt;APP NAME&gt;.herokuapp.com`)</span>
 <span class="n">heroku</span> <span class="n">config</span><span class="p">:</span><span class="nb">set</span> <span class="n">APP_URL</span><span class="o">=</span><span class="n">https</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">your</span> <span class="n">app</span><span class="o">&gt;.</span><span class="n">herokuapp</span><span class="o">.</span><span class="n">com</span>
 </pre></div>
 </div>
@@ -394,7 +394,7 @@
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

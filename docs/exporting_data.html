@@ -76,9 +76,9 @@
 <h2>Flattened Fields (CSV/XLSX)<a class="headerlink" href="#flattened-fields-csv-xlsx" title="Link to this heading">¶</a></h2>
 <p>CSV and XLSX exports are processed by a flattening algorithm during export. The reason for this is to handle list fields, which are not well supported by <code class="docutils literal notranslate"><span class="pre">Excel</span></code> and other <code class="docutils literal notranslate"><span class="pre">CSV</span></code> readers. The following example illustrates the effects of the flattening algorithm:</p>
 <p>The following dataset records:</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">]}</span>
-<span class="p">{</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">]}</span>
-<span class="p">{</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">]}</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">]}</span>
+<span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">]}</span>
+<span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">]}</span>
 </pre></div>
 </div>
 <p>will be exported to the following CSV:</p>
@@ -95,18 +95,18 @@
 <p>In Python:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/HGNC/3.3.1-2021-08-25/HGNC&#39;</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/HGNC/3.3.1-2021-08-25/HGNC'</span><span class="p">)</span>
 
 <span class="c1"># Export the entire dataset (~40k records), this may take a minute...</span>
 <span class="c1"># NOTE: `format` can be: json, tsv, csv, or excel</span>
 <span class="c1">#       `send_email_on_completion`: enable/disable sending an email when the export is ready</span>
-<span class="n">export</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">&#39;json&#39;</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">send_email_on_completion</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">export</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">'json'</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">send_email_on_completion</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Save the exported file to the current directory</span>
-<span class="n">export</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;./&#39;</span><span class="p">)</span>
+<span class="n">export</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">'./'</span><span class="p">)</span>
 
 <span class="c1"># Exports can also be saved to a path in a vault</span>
-<span class="n">dataset</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">target_full_path</span><span class="o">=</span><span class="s1">&#39;my_vault:/path/to/json_files_folder/my_export&#39;</span><span class="p">)</span>
+<span class="n">dataset</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">target_full_path</span><span class="o">=</span><span class="s1">'my_vault:/path/to/json_files_folder/my_export'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -118,18 +118,18 @@
 <p>Users can leverage the <a class="reference external" href="https://quartzbio.github.io/quartzbio-python/filters.html">dataset filtering</a> system to export a slice of a dataset:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.3.0-20231007/Variants-GRCH37&#39;</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.3.0-20231007/Variants-GRCH37'</span><span class="p">)</span>
 
 <span class="c1"># Filter the dataset by field values, limit the number of results, select a subset of fields</span>
-<span class="n">query</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;variant&quot;</span><span class="p">,</span> <span class="s2">&quot;info.ORIGIN&quot;</span><span class="p">,</span> <span class="s2">&quot;gene&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">ORIGIN__gte</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">query</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">limit</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">"variant"</span><span class="p">,</span> <span class="s2">"info.ORIGIN"</span><span class="p">,</span> <span class="s2">"gene"</span><span class="p">])</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">ORIGIN__gte</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 
 <span class="c1"># Export the query (100 records, filtered on a field)</span>
 <span class="c1"># NOTE: `format` can be: json, tsv, csv, or excel</span>
 <span class="c1">#       `send_email_on_completion`: enable/disable sending an email when the export is ready</span>
-<span class="n">export</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">&#39;json&#39;</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">send_email_on_completion</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">export</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">'json'</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">send_email_on_completion</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Save the exported file to a specific location (optionally with a specific name)</span>
-<span class="n">export</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;./my_variants.json.gz&#39;</span><span class="p">)</span>
+<span class="n">export</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s1">'./my_variants.json.gz'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -138,18 +138,18 @@
 <h2>Export in Batches<a class="headerlink" href="#export-in-batches" title="Link to this heading">¶</a></h2>
 <p>Users can export in batches using the Python client library, such as to export data by chromosome:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quartzbio</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">&#39;quartzbio:Public:/ClinVar/5.2.0-20221105/Variants-GRCH37&#39;</span><span class="p">)</span>
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">get_by_full_path</span><span class="p">(</span><span class="s1">'quartzbio:Public:/ClinVar/5.2.0-20221105/Variants-GRCH37'</span><span class="p">)</span>
 <span class="c1"># Get available chromosomes</span>
-<span class="n">facets</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">facets</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="s1">&#39;genomic_coordinates.chromosome&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;facet_type&#39;</span><span class="p">:</span> <span class="s1">&#39;terms&#39;</span><span class="p">,</span> <span class="s1">&#39;limit&#39;</span><span class="p">:</span> <span class="mi">100</span><span class="p">}})</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Found </span><span class="si">{}</span><span class="s2"> chromosomes&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">facets</span><span class="p">[</span><span class="s1">&#39;genomic_coordinates.chromosome&#39;</span><span class="p">])))</span>
-<span class="k">for</span> <span class="n">chromosome</span><span class="p">,</span> <span class="n">records_count</span> <span class="ow">in</span> <span class="n">facets</span><span class="p">[</span><span class="s1">&#39;genomic_coordinates.chromosome&#39;</span><span class="p">]:</span>
-    <span class="c1"># Defines a location on EDP to export to (&quot;~/&quot; represents a shortcut to the user&#39;s personal vault)</span>
+<span class="n">facets</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">query</span><span class="p">()</span><span class="o">.</span><span class="n">facets</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="s1">'genomic_coordinates.chromosome'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'facet_type'</span><span class="p">:</span> <span class="s1">'terms'</span><span class="p">,</span> <span class="s1">'limit'</span><span class="p">:</span> <span class="mi">100</span><span class="p">}})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Found </span><span class="si">{}</span><span class="s2"> chromosomes"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">facets</span><span class="p">[</span><span class="s1">'genomic_coordinates.chromosome'</span><span class="p">])))</span>
+<span class="k">for</span> <span class="n">chromosome</span><span class="p">,</span> <span class="n">records_count</span> <span class="ow">in</span> <span class="n">facets</span><span class="p">[</span><span class="s1">'genomic_coordinates.chromosome'</span><span class="p">]:</span>
+    <span class="c1"># Defines a location on EDP to export to ("~/" represents a shortcut to the user's personal vault)</span>
     <span class="c1"># Appends chromosome to the filename</span>
-    <span class="n">target_full_path</span> <span class="o">=</span> <span class="s2">&quot;~/clinvar_</span><span class="si">{}</span><span class="s2">.csv.gz&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">chromosome</span><span class="p">)</span>
+    <span class="n">target_full_path</span> <span class="o">=</span> <span class="s2">"~/clinvar_</span><span class="si">{}</span><span class="s2">.csv.gz"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">chromosome</span><span class="p">)</span>
     <span class="c1"># Filter the query by chromosome</span>
-    <span class="n">filtered_query</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="s1">&#39;genomic_coordinates.chromosome&#39;</span><span class="p">:</span> <span class="n">chromosome</span><span class="p">})</span>
+    <span class="n">filtered_query</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="s1">'genomic_coordinates.chromosome'</span><span class="p">:</span> <span class="n">chromosome</span><span class="p">})</span>
     <span class="c1"># Export</span>
-    <span class="n">filtered_query</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">&#39;csv-gz&#39;</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">send_email_on_completion</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_full_path</span><span class="o">=</span><span class="n">target_full_path</span><span class="p">)</span>
+    <span class="n">filtered_query</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">'csv-gz'</span><span class="p">,</span> <span class="n">follow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">send_email_on_completion</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_full_path</span><span class="o">=</span><span class="n">target_full_path</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -444,7 +444,7 @@ For correct work of the API, you need to change <code class="docutils literal no
 <hr />
 <ul>
     
-    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.0</a></li>
+    <li class="toctree-l1"><a href="https://pypi.org/project/quartzbio/">Current Version: v1.6.1</a></li>
     
 </ul>
 <div class="relations">

@@ -16,6 +16,8 @@ test:
     - pip install -e .
     - python -m pytest recipes/tests/test_recipes_sync.py
     - python -m pytest quartzbio/test/test_object.py
+    # Code generated or updated by AI
+    - python -m pytest quartzbio/test/test_support_email.py
     - python -m flake8 quartzbio
   parallel:
     matrix:
